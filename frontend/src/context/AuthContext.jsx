@@ -1,5 +1,5 @@
 import { createContext, useContext, useReducer, useEffect } from 'react'
-import { api } from '../lib/api'
+import { apiClient } from '../lib/api'
 
 const AuthContext = createContext()
 
@@ -8,6 +8,7 @@ const AuthContext = createContext()
  */
 const initialState = {
   user: null,
+  userStats: null,
   token: null,
   loading: true,
   error: null
@@ -22,12 +23,14 @@ const authReducer = (state, action) => {
       return { ...state, loading: action.payload }
     case 'SET_USER':
       return { ...state, user: action.payload, loading: false, error: null }
+    case 'SET_USER_STATS':
+      return { ...state, userStats: action.payload }
     case 'SET_TOKEN':
       return { ...state, token: action.payload }
     case 'SET_ERROR':
       return { ...state, error: action.payload, loading: false }
     case 'LOGOUT':
-      return { ...state, user: null, token: null, loading: false, error: null }
+      return { ...state, user: null, userStats: null, token: null, loading: false, error: null }
     case 'UPDATE_USER':
       return { ...state, user: { ...state.user, ...action.payload } }
     default:
@@ -68,8 +71,11 @@ export const AuthProvider = ({ children }) => {
   const fetchUser = async () => {
     try {
       dispatch({ type: 'SET_LOADING', payload: true })
-      const response = await api.get('/auth/me')
-      dispatch({ type: 'SET_USER', payload: response.data })
+      const userData = await apiClient.getCurrentUser()
+      const userStats = await apiClient.getUserStats()
+      
+      dispatch({ type: 'SET_USER', payload: userData })
+      dispatch({ type: 'SET_USER_STATS', payload: userStats })
     } catch (error) {
       console.error('Auth error:', error)
       dispatch({ type: 'SET_ERROR', payload: 'Failed to authenticate' })
@@ -78,13 +84,13 @@ export const AuthProvider = ({ children }) => {
   }
 
   const login = () => {
-    window.location.href = `${import.meta.env.VITE_API_URL}/auth/github`
+    window.location.href = `${import.meta.env.VITE_API_URL || 'http://localhost:4000'}/auth/github`
   }
 
   const logout = async () => {
     try {
       if (state.token) {
-        await api.post('/auth/logout')
+        await apiClient.logout()
       }
     } catch (error) {
       console.error('Logout error:', error)
@@ -96,12 +102,35 @@ export const AuthProvider = ({ children }) => {
 
   const updatePreferences = async (preferences) => {
     try {
-      const response = await api.put('/auth/preferences', preferences)
-      dispatch({ type: 'UPDATE_USER', payload: response.data })
-      return response.data
+      const updatedUser = await apiClient.updatePreferences(preferences)
+      dispatch({ type: 'UPDATE_USER', payload: updatedUser })
+      return updatedUser
     } catch (error) {
       console.error('Update preferences error:', error)
       throw error
+    }
+  }
+
+  const updateProfile = async (profile) => {
+    try {
+      const updatedUser = await apiClient.updateProfile(profile)
+      dispatch({ type: 'UPDATE_USER', payload: updatedUser })
+      return updatedUser
+    } catch (error) {
+      console.error('Update profile error:', error)
+      throw error
+    }
+  }
+
+  const refreshUserData = async () => {
+    try {
+      const userData = await apiClient.getCurrentUser()
+      const userStats = await apiClient.getUserStats()
+      
+      dispatch({ type: 'SET_USER', payload: userData })
+      dispatch({ type: 'SET_USER_STATS', payload: userStats })
+    } catch (error) {
+      console.error('Refresh user data error:', error)
     }
   }
 
@@ -110,6 +139,8 @@ export const AuthProvider = ({ children }) => {
     login,
     logout,
     updatePreferences,
+    updateProfile,
+    refreshUserData,
     isAuthenticated: !!state.user && !!state.token
   }
 
