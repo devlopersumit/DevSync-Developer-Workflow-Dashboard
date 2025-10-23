@@ -1,39 +1,80 @@
 const express = require('express');
-const authMiddleware = require('../middleware/authMiddleware');
-const {
-  getUserRepos,
-  getRepoDetails,
-  getRepoCommits,
-  getRepoPullRequests,
-  getRepoBranches,
-  getRepoLanguages
-} = require('../controllers/githubController');
-const {
-  getDeployments,
-  getDeploymentStatus,
-  getDeploymentDetails,
-  getDeploymentLogs,
-  getProjects
-} = require('../controllers/vercelController');
+const { authenticateToken } = require('../middleware/authMiddleware');
+const githubController = require('../controllers/githubController');
+const vercelController = require('../controllers/vercelController');
+const { validatePagination, validateRepository } = require('../utils/validators');
 
 const router = express.Router();
 
-// All API routes require authentication
-router.use(authMiddleware);
-
 // GitHub routes
-router.get('/repos', getUserRepos);
-router.get('/repos/:owner/:repo', getRepoDetails);
-router.get('/repos/:owner/:repo/commits', getRepoCommits);
-router.get('/repos/:owner/:repo/pulls', getRepoPullRequests);
-router.get('/repos/:owner/:repo/branches', getRepoBranches);
-router.get('/repos/:owner/:repo/languages', getRepoLanguages);
+router.get('/github/repos', 
+  authenticateToken, 
+  validatePagination, 
+  githubController.getUserRepositories
+);
+
+router.get('/github/repos/:owner/:repo', 
+  authenticateToken, 
+  validateRepository, 
+  githubController.getRepository
+);
+
+router.get('/github/repos/:owner/:repo/commits', 
+  authenticateToken, 
+  validateRepository, 
+  validatePagination, 
+  githubController.getRepositoryCommits
+);
+
+router.get('/github/repos/:owner/:repo/pulls', 
+  authenticateToken, 
+  validateRepository, 
+  validatePagination, 
+  githubController.getRepositoryPullRequests
+);
+
+router.get('/github/repos/:owner/:repo/branches', 
+  authenticateToken, 
+  validateRepository, 
+  githubController.getRepositoryBranches
+);
+
+router.get('/github/repos/:owner/:repo/languages', 
+  authenticateToken, 
+  validateRepository, 
+  githubController.getRepositoryLanguages
+);
+
+router.get('/github/activity', 
+  authenticateToken, 
+  githubController.getUserActivity
+);
 
 // Vercel routes
-router.get('/deployments', getDeployments);
-router.get('/deployments/:deploymentId', getDeploymentDetails);
-router.get('/deployments/:deploymentId/logs', getDeploymentLogs);
-router.get('/projects', getProjects);
-router.get('/repos/:owner/:repo/deployment-status', getDeploymentStatus);
+router.get('/vercel/projects', 
+  authenticateToken, 
+  vercelController.getVercelProjects
+);
+
+router.get('/vercel/projects/:projectId', 
+  authenticateToken, 
+  vercelController.getVercelProject
+);
+
+router.get('/vercel/projects/:projectId/deployments', 
+  authenticateToken, 
+  validatePagination, 
+  vercelController.getProjectDeployments
+);
+
+router.get('/vercel/deployments/:deploymentId', 
+  authenticateToken, 
+  vercelController.getDeployment
+);
+
+router.get('/vercel/status', 
+  authenticateToken, 
+  vercelController.getDeploymentStatus
+);
 
 module.exports = router;
