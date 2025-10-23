@@ -27,7 +27,8 @@ const Login = () => {
   }, [isAuthenticated, navigate])
 
   const handleLogin = () => {
-    window.location.href = `${import.meta.env.VITE_API_URL}/auth/github`
+    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:4000'
+    window.location.href = `${apiUrl}/auth/github`
   }
 
   if (loading) {

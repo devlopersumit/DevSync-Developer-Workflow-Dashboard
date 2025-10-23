@@ -16,7 +16,7 @@ import {
   ExternalLink
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
-import { api } from '../lib/api'
+import { apiClient } from '../lib/api'
 import RepoCard from '../components/RepoCard'
 import AlertsBell from '../components/AlertsBell'
 import Button from '../components/ui/Button'
@@ -50,15 +50,15 @@ const Dashboard = () => {
   const fetchRepos = async () => {
     try {
       setLoading(true)
-      const response = await api.get('/api/repos?perPage=20')
-      setRepos(response.data.repos)
+      const response = await apiClient.getRepositories(1, 20)
+      setRepos(response.repositories)
       
       // Calculate comprehensive stats
-      const totalRepos = response.data.repos.length
-      const totalCommits = response.data.repos.reduce((sum, repo) => sum + (repo.commits_count || 0), 0)
-      const openPRs = response.data.repos.reduce((sum, repo) => sum + (repo.open_issues_count || 0), 0)
-      const totalStars = response.data.repos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0)
-      const totalForks = response.data.repos.reduce((sum, repo) => sum + (repo.forks_count || 0), 0)
+      const totalRepos = response.repositories.length
+      const totalCommits = response.repositories.reduce((sum, repo) => sum + (repo.commits_count || 0), 0)
+      const openPRs = response.repositories.reduce((sum, repo) => sum + (repo.open_issues_count || 0), 0)
+      const totalStars = response.repositories.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0)
+      const totalForks = response.repositories.reduce((sum, repo) => sum + (repo.forks_count || 0), 0)
       
       setStats({
         totalRepos,
