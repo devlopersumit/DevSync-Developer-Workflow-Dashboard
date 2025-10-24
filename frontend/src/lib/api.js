@@ -61,6 +61,16 @@ api.interceptors.response.use(
 // API methods for the new backend
 export const apiClient = {
   // Auth methods
+  async signup(userData) {
+    const response = await api.post('/auth/signup', userData)
+    return response.data.data
+  },
+
+  async login(credentials) {
+    const response = await api.post('/auth/login', credentials)
+    return response.data.data
+  },
+
   async getCurrentUser() {
     const response = await api.get('/auth/me')
     return response.data.data.user
@@ -90,6 +100,7 @@ export const apiClient = {
     const response = await api.post('/auth/logout')
     return response.data
   },
+
 
   // GitHub methods
   async getRepositories(page = 1, perPage = 30) {
@@ -169,6 +180,18 @@ export const apiClient = {
   async getDeploymentStatus() {
     const response = await api.get('/api/vercel/status')
     return response.data.data.deploymentStatus
+  },
+
+  // Pull Requests API methods
+  async getPullRequests() {
+    const response = await api.get('/api/github/pull-requests')
+    return response.data.data
+  },
+
+  // GitHub Statistics API methods
+  async getGitHubStats() {
+    const response = await api.get('/api/github/stats')
+    return response.data.data
   },
 
   // Health check
