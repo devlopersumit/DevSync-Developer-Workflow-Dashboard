@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { 
   Github, 
@@ -9,29 +9,88 @@ import {
   Shield, 
   BarChart3,
   Clock,
-  Users
+  Users,
+  Mail,
+  Lock
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { apiClient } from '../lib/api'
 import Button from '../components/ui/Button'
 import Card, { CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/Card'
 import LoadingSpinner from '../components/ui/LoadingSpinner'
 
 const Login = () => {
-  const { isAuthenticated, loading } = useAuth()
+  const { isAuthenticated, loading: authLoading } = useAuth()
   const navigate = useNavigate()
 
   useEffect(() => {
     if (isAuthenticated) {
       navigate('/dashboard')
     }
+    
+    // Check for OAuth errors in URL
+    const urlParams = new URLSearchParams(window.location.search)
+    const error = urlParams.get('error')
+    
+    if (error) {
+      let errorMessage = 'Authentication failed'
+      if (error === 'auth_failed') {
+        errorMessage = 'GitHub authentication failed. Please try again.'
+      } else if (error === 'server_error') {
+        errorMessage = 'Server error during authentication. Please try again.'
+      } else if (error === 'oauth_not_configured') {
+        errorMessage = 'GitHub OAuth is not configured. Please contact support.'
+      }
+      
+      setErrors({ general: errorMessage })
+      
+      // Clean up URL
+      window.history.replaceState({}, document.title, window.location.pathname)
+    }
   }, [isAuthenticated, navigate])
 
-  const handleLogin = () => {
+  const [formData, setFormData] = useState({
+    email: '',
+    password: ''
+  })
+  const [errors, setErrors] = useState({})
+  const [loading, setLoading] = useState(false)
+
+  const handleLogin = async (e) => {
+    e.preventDefault()
+    
+    if (!formData.email || !formData.password) {
+      setErrors({
+        email: !formData.email ? 'Email is required' : '',
+        password: !formData.password ? 'Password is required' : ''
+      })
+      return
+    }
+
+    setLoading(true)
+    try {
+      const response = await apiClient.login({
+        email: formData.email,
+        password: formData.password
+      })
+      
+      // Store token and redirect
+      localStorage.setItem('token', response.token)
+      navigate('/dashboard')
+    } catch (error) {
+      console.error('Login error:', error)
+      setErrors({ general: error.response?.data?.message || 'Login failed. Please try again.' })
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleGitHubLogin = () => {
     const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:4000'
     window.location.href = `${apiUrl}/auth/github`
   }
 
-  if (loading) {
+  if (authLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <LoadingSpinner size="lg" text="Loading..." />
@@ -73,7 +132,7 @@ const Login = () => {
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
       <div className="flex min-h-screen">
         {/* Left side - Hero section */}
         <div className="hidden lg:flex lg:flex-1 lg:flex-col lg:justify-center lg:px-12">
@@ -128,7 +187,7 @@ const Login = () => {
         </div>
 
         {/* Right side - Login form */}
-        <div className="flex-1 flex flex-col justify-center px-4 py-12 sm:px-6 lg:px-8">
+        <div className="flex-1 flex flex-col justify-center px-4 py-8 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
@@ -145,29 +204,97 @@ const Login = () => {
 
             <Card className="shadow-xl border-0">
               <CardHeader className="text-center pb-4">
-                <CardTitle className="text-lg">Connect Your GitHub Account</CardTitle>
+                <CardTitle className="text-lg">Sign In to Your Account</CardTitle>
                 <CardDescription>
-                  Access your repositories, commits, pull requests, and deployment statuses in one place
+                  Enter your email and password to access your dashboard
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
-                <Button
-                  onClick={handleLogin}
-                  className="w-full h-12 text-base font-medium"
-                  size="lg"
-                >
-                  <Github className="h-5 w-5 mr-3" />
-                  Continue with GitHub
-                </Button>
+                <form onSubmit={handleLogin} className="space-y-4">
+                  {errors.general && (
+                    <div className="bg-red-50 border border-red-200 rounded-lg p-3">
+                      <p className="text-red-600 text-sm">{errors.general}</p>
+                    </div>
+                  )}
+
+                  <div>
+                    <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                      Email Address
+                    </label>
+                    <div className="relative">
+                      <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                      <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        className={`w-full pl-10 pr-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
+                          errors.email ? 'border-red-500' : 'border-gray-300'
+                        }`}
+                        placeholder="Enter your email"
+                      />
+                    </div>
+                    {errors.email && (
+                      <p className="text-red-500 text-sm mt-1">{errors.email}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
+                      Password
+                    </label>
+                    <div className="relative">
+                      <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                      <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        value={formData.password}
+                        onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                        className={`w-full pl-10 pr-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
+                          errors.password ? 'border-red-500' : 'border-gray-300'
+                        }`}
+                        placeholder="Enter your password"
+                      />
+                    </div>
+                    {errors.password && (
+                      <p className="text-red-500 text-sm mt-1">{errors.password}</p>
+                    )}
+                  </div>
+
+                  <Button
+                    type="submit"
+                    className="w-full h-12 text-base font-medium"
+                    size="lg"
+                    disabled={loading}
+                  >
+                    {loading ? (
+                      <LoadingSpinner size="sm" />
+                    ) : (
+                      'Sign In'
+                    )}
+                  </Button>
+                </form>
 
                 <div className="relative">
                   <div className="absolute inset-0 flex items-center">
                     <div className="w-full border-t border-gray-200" />
                   </div>
                   <div className="relative flex justify-center text-sm">
-                    <span className="px-2 bg-white text-gray-500">Secure OAuth Authentication</span>
+                    <span className="px-2 bg-white text-gray-500">Or continue with</span>
                   </div>
                 </div>
+
+                <Button
+                  onClick={handleGitHubLogin}
+                  variant="outline"
+                  className="w-full h-12 sm:h-14 text-base font-medium touch-manipulation"
+                  size="lg"
+                >
+                  <Github className="h-5 w-5 mr-3" />
+                  Continue with GitHub
+                </Button>
 
                 <div className="space-y-3">
                   <div className="flex items-center space-x-3 text-sm text-gray-600">
@@ -185,6 +312,15 @@ const Login = () => {
                 </div>
               </CardContent>
             </Card>
+
+            <div className="mt-6 text-center">
+              <p className="text-sm text-gray-600">
+                Don't have an account?{' '}
+                <Link to="/signup" className="text-blue-600 hover:text-blue-500 font-medium">
+                  Sign up here
+                </Link>
+              </p>
+            </div>
 
             <div className="mt-8 text-center">
               <p className="text-xs text-gray-500">
