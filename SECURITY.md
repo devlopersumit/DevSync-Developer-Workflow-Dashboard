@@ -18,7 +18,7 @@ We take security seriously. If you discover a security vulnerability, please fol
 Security vulnerabilities should be reported privately to protect users.
 
 ### 2. Email us directly
-Send an email to: [security@devsync.com](mailto:security@devsync.com)
+Send an email to: [security@syncly.com](mailto:security@syncly.com)
 
 Include the following information:
 - Description of the vulnerability
@@ -130,7 +130,7 @@ We follow responsible disclosure practices:
 ## Security Contacts
 
 ### Primary Contact
-- **Email**: [security@devsync.com](mailto:security@devsync.com)
+- **Email**: [security@syncly.com](mailto:security@syncly.com)
 - **Response Time**: 48 hours
 
 ### Secondary Contact
@@ -196,4 +196,4 @@ We follow responsible disclosure practices:
 
 We thank the security community for their contributions and responsible disclosure practices.
 
-**DevSync Security Team** 🔒
+**Syncly Security Team** 🔒

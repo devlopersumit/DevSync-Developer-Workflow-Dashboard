@@ -1,6 +1,8 @@
 const express = require('express');
 const passport = require('passport');
 const { 
+  signup,
+  login,
   githubCallback, 
   getCurrentUser, 
   updatePreferences, 
@@ -22,7 +24,7 @@ if (process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET) {
 
   router.get('/github/callback', 
     passport.authenticate('github', { 
-      failureRedirect: `${process.env.FRONTEND_URL}/login?error=auth_failed` 
+      failureRedirect: `${process.env.FRONTEND_URL || 'http://localhost:5173'}/login?error=auth_failed` 
     }),
     githubCallback
   );
@@ -30,22 +32,49 @@ if (process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET) {
   // Fallback routes when OAuth is not configured
   router.get('/github', (req, res) => {
     logger.warn('GitHub OAuth not configured - redirecting to fallback');
-    res.status(503).json({ 
-      status: 'error',
-      error: 'GitHub OAuth not configured',
-      message: 'Please configure GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET in your .env file'
-    });
+    res.redirect(`${process.env.FRONTEND_URL || 'http://localhost:5173'}/login?error=oauth_not_configured`);
   });
 
   router.get('/github/callback', (req, res) => {
     logger.warn('GitHub OAuth not configured - callback fallback');
-    res.status(503).json({ 
-      status: 'error',
-      error: 'GitHub OAuth not configured',
-      message: 'Please configure GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET in your .env file'
-    });
+    res.redirect(`${process.env.FRONTEND_URL || 'http://localhost:5173'}/login?error=oauth_not_configured`);
   });
 }
+
+// Public auth routes
+router.post('/signup', signup);
+router.post('/login', login);
+
+// Database test route
+router.get('/test-db', async (req, res) => {
+  try {
+    const User = require('../models/User');
+    const userCount = await User.countDocuments();
+    res.json({
+      status: 'success',
+      message: 'Database connection working',
+      userCount: userCount
+    });
+  } catch (error) {
+    res.status(500).json({
+      status: 'error',
+      message: 'Database connection failed',
+      error: error.message
+    });
+  }
+});
+
+// OAuth test route
+router.get('/test-oauth', (req, res) => {
+  const isConfigured = !!(process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET);
+  res.json({
+    status: 'success',
+    oauthConfigured: isConfigured,
+    githubClientId: process.env.GITHUB_CLIENT_ID ? 'Set' : 'Not set',
+    githubClientSecret: process.env.GITHUB_CLIENT_SECRET ? 'Set' : 'Not set',
+    callbackUrl: process.env.GITHUB_OAUTH_CALLBACK_URL || 'http://localhost:4000/auth/github/callback'
+  });
+});
 
 // Authentication status check
 router.get('/status', (req, res) => {
@@ -67,5 +96,6 @@ router.put('/preferences', authenticateToken, updatePreferences);
 router.put('/profile', authenticateToken, updateProfile);
 router.post('/refresh', authenticateToken, refreshToken);
 router.post('/logout', authenticateToken, logout);
+
 
 module.exports = router;

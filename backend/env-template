@@ -1,8 +1,8 @@
-# DevSync Backend Environment Variables
+# Syncly Backend Environment Variables
 # Copy this file to .env and fill in your values
 
 # Database
-MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/devsync
+MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/syncly
 
 # Authentication
 JWT_SECRET=your_super_secret_jwt_key_here

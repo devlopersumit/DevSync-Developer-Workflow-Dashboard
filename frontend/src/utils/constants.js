@@ -1,6 +1,6 @@
 /**
  * Application constants and configuration
- * Centralized constants for the DevSync frontend
+ * Centralized constants for the Syncly frontend
  */
 
 // API Configuration
@@ -35,16 +35,16 @@ export const THEME_CONFIG = {
   LIGHT: 'light',
   DARK: 'dark',
   AUTO: 'auto',
-  STORAGE_KEY: 'devsync-theme'
+  STORAGE_KEY: 'syncly-theme'
 }
 
 // Local Storage Keys
 export const STORAGE_KEYS = {
-  TOKEN: 'devsync-token',
-  USER: 'devsync-user',
-  THEME: 'devsync-theme',
-  PREFERENCES: 'devsync-preferences',
-  RECENT_REPOS: 'devsync-recent-repos'
+  TOKEN: 'syncly-token',
+  USER: 'syncly-user',
+  THEME: 'syncly-theme',
+  PREFERENCES: 'syncly-preferences',
+  RECENT_REPOS: 'syncly-recent-repos'
 }
 
 // API Endpoints

@@ -97,6 +97,8 @@ export const AuthProvider = ({ children }) => {
     } finally {
       localStorage.removeItem('token')
       dispatch({ type: 'LOGOUT' })
+      // Redirect to landing page immediately
+      window.location.href = '/'
     }
   }
 

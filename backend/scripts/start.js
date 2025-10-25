@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Production start script for DevSync Backend
+ * Production start script for Syncly Backend
  * This script handles graceful shutdown and error handling
  */
 
@@ -41,7 +41,7 @@ process.on('unhandledRejection', (reason, promise) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`🚀 DevSync Backend running on port ${PORT}`);
+  console.log(`🚀 Syncly Backend running on port ${PORT}`);
   console.log(`📊 Health check: http://localhost:${PORT}/health`);
   console.log(`🌐 Environment: ${process.env.NODE_ENV || 'development'}`);
 });

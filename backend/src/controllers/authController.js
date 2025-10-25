@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const bcrypt = require('bcryptjs');
 const User = require('../models/User');
 const { AppError, catchAsync } = require('../utils/errorHandler');
 const logger = require('../utils/logger');
@@ -9,7 +10,7 @@ const { validatePreferences } = require('../utils/validators');
  */
 const generateToken = (user) => {
   const payload = {
-    userId: user._id,
+    userId: user._id || user.id,
     username: user.username,
     email: user.email
   };
@@ -20,49 +21,199 @@ const generateToken = (user) => {
 };
 
 /**
+ * User signup with email and password
+ */
+const signup = catchAsync(async (req, res) => {
+  const { username, email, password } = req.body;
+
+  logger.info(`Signup attempt for: ${email}`);
+
+  // Validate required fields
+  if (!username || !email || !password) {
+    logger.warn('Signup failed: Missing required fields');
+    throw new AppError('Username, email, and password are required', 400);
+  }
+
+  // Check if user already exists
+  const existingUser = await User.findOne({ 
+    $or: [{ email }, { username }] 
+  });
+
+  if (existingUser) {
+    logger.warn(`Signup failed: User already exists - ${email}`);
+    throw new AppError('User with this email or username already exists', 409);
+  }
+
+  // Hash password
+  const hashedPassword = await bcrypt.hash(password, 12);
+
+  // Create new user
+  const user = new User({
+    username,
+    email,
+    password: hashedPassword,
+    displayName: username,
+    preferences: {
+      darkMode: false,
+      notifications: true
+    }
+  });
+
+  try {
+    await user.save();
+    logger.info(`✅ User created successfully: ${user.username} (${user._id})`);
+  } catch (saveError) {
+    logger.error('❌ Failed to save user:', saveError);
+    throw new AppError('Failed to create user account', 500);
+  }
+
+  // Generate JWT token
+  const token = generateToken(user);
+
+  res.status(201).json({
+    status: 'success',
+    data: {
+      user: {
+        id: user._id,
+        username: user.username,
+        email: user.email,
+        displayName: user.displayName,
+        preferences: user.preferences
+      },
+      token
+    }
+  });
+});
+
+/**
+ * User login with email and password
+ */
+const login = catchAsync(async (req, res) => {
+  const { email, password } = req.body;
+
+  // Validate required fields
+  if (!email || !password) {
+    throw new AppError('Email and password are required', 400);
+  }
+
+  // Find user by email
+  const user = await User.findOne({ email }).select('+password');
+
+  if (!user || !(await bcrypt.compare(password, user.password))) {
+    throw new AppError('Invalid email or password', 401);
+  }
+
+  // Update last login
+  user.lastLogin = new Date();
+  await user.save();
+
+  // Generate JWT token
+  const token = generateToken(user);
+
+  logger.info(`User logged in: ${user.username}`);
+
+  res.json({
+    status: 'success',
+    data: {
+      user: {
+        id: user._id,
+        username: user.username,
+        email: user.email,
+        displayName: user.displayName,
+        preferences: user.preferences
+      },
+      token
+    }
+  });
+});
+
+/**
  * GitHub OAuth callback handler
  */
 const githubCallback = catchAsync(async (req, res) => {
-  const { user } = req;
-  
-  if (!user) {
-    logger.warn('GitHub OAuth callback failed: No user data');
-    return res.redirect(`${process.env.FRONTEND_URL}/login?error=auth_failed`);
-  }
-
   try {
+    logger.info('🔍 GitHub OAuth callback started');
+    logger.info(`Request user: ${JSON.stringify(req.user, null, 2)}`);
+    
+    const { user } = req;
+    
+    if (!user) {
+      logger.warn('❌ GitHub OAuth callback failed: No user data');
+      const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+      return res.redirect(`${frontendUrl}/login?error=auth_failed`);
+    }
+
+    logger.info(`✅ Processing GitHub OAuth callback for user: ${user.username} (ID: ${user.id})`);
+    
+    // Validate user data
+    if (!user.id || !user.username) {
+      logger.error('❌ Invalid user data from GitHub:', user);
+      const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+      return res.redirect(`${frontendUrl}/login?error=invalid_user_data`);
+    }
+
+    // Ensure required fields have default values
+    const userData = {
+      id: user.id,
+      username: user.username,
+      displayName: user.displayName || user.username,
+      email: user.email || `${user.username}@github.local`,
+      avatar: user.avatar || '',
+      accessToken: user.accessToken || '',
+      refreshToken: user.refreshToken || ''
+    };
+
+    logger.info(`✅ Processed user data: ${JSON.stringify(userData, null, 2)}`);
+    
     // Find or create user
     let dbUser = await User.findOne({ githubId: user.id });
+    logger.info(`Database query result: ${dbUser ? 'User found' : 'User not found'}`);
     
     if (!dbUser) {
+      // Create new user
+      logger.info('Creating new user in database...');
       dbUser = new User({
-        githubId: user.id,
-        username: user.username,
-        displayName: user.displayName || user.username,
-        email: user.email || '',
-        avatar: user.avatar || '',
-        accessToken: user.accessToken,
-        refreshToken: user.refreshToken
+        githubId: userData.id,
+        username: userData.username,
+        displayName: userData.displayName,
+        email: userData.email,
+        avatar: userData.avatar,
+        accessToken: userData.accessToken,
+        refreshToken: userData.refreshToken,
+        preferences: {
+          darkMode: false,
+          notifications: true
+        }
       });
+      
       await dbUser.save();
-      logger.info(`New user created: ${dbUser.username}`);
+      logger.info(`✅ New user created: ${dbUser.username} (${dbUser._id})`);
     } else {
-      // Update access token and last login
-      dbUser.accessToken = user.accessToken;
-      dbUser.refreshToken = user.refreshToken;
+      // Update existing user
+      logger.info('Updating existing user...');
+      dbUser.accessToken = userData.accessToken;
+      dbUser.refreshToken = userData.refreshToken;
       dbUser.lastLogin = new Date();
       await dbUser.save();
-      logger.info(`User updated: ${dbUser.username}`);
+      logger.info(`✅ User updated: ${dbUser.username} (${dbUser._id})`);
     }
 
     // Generate JWT token
+    logger.info('Generating JWT token...');
     const token = generateToken(dbUser);
+    logger.info(`✅ JWT token generated for user: ${dbUser.username}`);
     
     // Redirect to frontend with token
-    res.redirect(`${process.env.FRONTEND_URL}/dashboard?token=${token}`);
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+    const redirectUrl = `${frontendUrl}/dashboard?token=${token}`;
+    logger.info(`✅ Redirecting to: ${redirectUrl}`);
+    
+    res.redirect(redirectUrl);
   } catch (error) {
-    logger.error('GitHub callback error:', error);
-    res.redirect(`${process.env.FRONTEND_URL}/login?error=server_error`);
+    logger.error('❌ GitHub callback error:', error);
+    logger.error('Error stack:', error.stack);
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+    res.redirect(`${frontendUrl}/login?error=server_error`);
   }
 });
 
@@ -225,7 +376,10 @@ const refreshToken = catchAsync(async (req, res) => {
   });
 });
 
+
 module.exports = {
+  signup,
+  login,
   githubCallback,
   getCurrentUser,
   updatePreferences,

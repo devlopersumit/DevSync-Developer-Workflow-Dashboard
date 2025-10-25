@@ -11,12 +11,14 @@ import {
   Settings,
   BarChart3,
   Code,
-  GitBranch
+  GitBranch,
+  Zap
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useDarkMode } from '../hooks/useDarkMode.jsx'
 import Button from './ui/Button'
 import Badge from './ui/Badge'
+import Notifications from './Notifications'
 import { cn } from '../lib/utils'
 
 const Navbar = () => {
@@ -32,10 +34,11 @@ const Navbar = () => {
     { name: 'Dashboard', href: '/dashboard', icon: BarChart3 },
     { name: 'Repositories', href: '/repositories', icon: Code },
     { name: 'Pull Requests', href: '/pull-requests', icon: GitBranch },
+    { name: 'Deployments', href: '/deployments', icon: Zap },
   ]
 
   return (
-    <nav className="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+    <nav className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-50 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
@@ -43,7 +46,7 @@ const Navbar = () => {
             <div className="flex items-center justify-center w-8 h-8 bg-blue-600 rounded-lg">
               <Github className="h-5 w-5 text-white" />
             </div>
-            <span className="text-xl font-bold text-gray-900">DevSync</span>
+            <span className="text-xl font-bold text-gray-900 dark:text-white">Syncly</span>
           </Link>
 
           {/* Navigation Links */}
@@ -58,8 +61,8 @@ const Navbar = () => {
                     className={cn(
                       'flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors',
                       isActive(item.href)
-                        ? 'bg-blue-50 text-blue-700'
-                        : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+                        ? 'bg-blue-50 dark:bg-blue-900 text-blue-700 dark:text-blue-300'
+                        : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-700'
                     )}
                   >
                     <Icon className="h-4 w-4" />
@@ -89,32 +92,18 @@ const Navbar = () => {
                   )}
                 </Button>
 
-                {/* Notifications */}
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="p-2 relative"
-                  aria-label="Notifications"
-                >
-                  <Bell className="h-4 w-4" />
-                  <Badge 
-                    variant="danger" 
-                    size="sm" 
-                    className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0"
-                  >
-                    3
-                  </Badge>
-                </Button>
+                {/* Real-time Notifications */}
+                <Notifications />
 
                 {/* User menu */}
                 <Menu as="div" className="relative">
-                  <Menu.Button className="flex items-center space-x-2 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                  <Menu.Button className="flex items-center space-x-2 p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
                     <img
                       src={user?.avatar}
                       alt={user?.displayName}
                       className="h-8 w-8 rounded-full border border-gray-200"
                     />
-                    <span className="hidden md:block text-sm font-medium text-gray-700">
+                    <span className="hidden md:block text-sm font-medium text-gray-700 dark:text-gray-300">
                       {user?.displayName}
                     </span>
                   </Menu.Button>
@@ -128,7 +117,7 @@ const Navbar = () => {
                     leaveFrom="transform opacity-100 scale-100"
                     leaveTo="transform opacity-0 scale-95"
                   >
-                    <Menu.Items className="absolute right-0 mt-2 w-48 origin-top-right rounded-lg bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
+                    <Menu.Items className="absolute right-0 mt-2 w-48 origin-top-right rounded-lg bg-white dark:bg-gray-800 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
                       <div className="py-1">
                         <Menu.Item>
                           {({ active }) => (
@@ -136,8 +125,8 @@ const Navbar = () => {
                               to="/profile"
                               className={cn(
                                 'flex items-center space-x-2 px-4 py-2 text-sm',
-                                active ? 'bg-gray-50' : '',
-                                'text-gray-700'
+                                active ? 'bg-gray-50 dark:bg-gray-700' : '',
+                                'text-gray-700 dark:text-gray-300'
                               )}
                             >
                               <User className="h-4 w-4" />
@@ -151,8 +140,8 @@ const Navbar = () => {
                               to="/settings"
                               className={cn(
                                 'flex items-center space-x-2 px-4 py-2 text-sm',
-                                active ? 'bg-gray-50' : '',
-                                'text-gray-700'
+                                active ? 'bg-gray-50 dark:bg-gray-700' : '',
+                                'text-gray-700 dark:text-gray-300'
                               )}
                             >
                               <Settings className="h-4 w-4" />
@@ -167,8 +156,8 @@ const Navbar = () => {
                               onClick={logout}
                               className={cn(
                                 'flex items-center space-x-2 w-full px-4 py-2 text-sm text-left',
-                                active ? 'bg-gray-50' : '',
-                                'text-gray-700'
+                                active ? 'bg-gray-50 dark:bg-gray-700' : '',
+                                'text-gray-700 dark:text-gray-300'
                               )}
                             >
                               <LogOut className="h-4 w-4" />

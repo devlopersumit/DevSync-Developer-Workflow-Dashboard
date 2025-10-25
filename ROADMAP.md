@@ -1,10 +1,10 @@
-# DevSync Roadmap
+# Syncly Roadmap
 
-This document outlines the planned development roadmap for DevSync, including upcoming features, improvements, and long-term goals.
+This document outlines the planned development roadmap for Syncly, including upcoming features, improvements, and long-term goals.
 
 ## 🎯 Vision
 
-DevSync aims to be the ultimate developer workflow dashboard, providing a unified view of all development activities across GitHub and Vercel, with plans to expand to other platforms and services.
+Syncly aims to be the ultimate developer workflow dashboard, providing a unified view of all development activities across GitHub and Vercel, with plans to expand to other platforms and services.
 
 ## 📅 Release Timeline
 
@@ -288,7 +288,7 @@ We welcome feedback and suggestions for the roadmap:
 
 - **GitHub Issues**: Create issues for feature requests
 - **Discussions**: Use GitHub Discussions for ideas
-- **Email**: Contact us at [feedback@devsync.com](mailto:feedback@devsync.com)
+- **Email**: Contact us at [feedback@syncly.com](mailto:feedback@syncly.com)
 - **Community**: Join our Discord community
 
 ## 🔄 Roadmap Updates
@@ -302,4 +302,4 @@ This roadmap is updated regularly based on:
 
 ---
 
-**Thank you for being part of the DevSync journey!** 🚀
+**Thank you for being part of the Syncly journey!** 🚀

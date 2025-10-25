@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to DevSync will be documented in this file.
+All notable changes to Syncly will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.0.0] - 2024-10-22
 
 ### Added
-- Initial release of DevSync
+- Initial release of Syncly
 - GitHub OAuth authentication
 - Repository dashboard
 - Commit history viewer
@@ -90,7 +90,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Release Notes
 
 ### v1.0.0 - First Stable Release
-This is the first stable release of DevSync, featuring a complete developer workflow dashboard with GitHub integration, Vercel deployment monitoring, and a modern, responsive UI.
+This is the first stable release of Syncly, featuring a complete developer workflow dashboard with GitHub integration, Vercel deployment monitoring, and a modern, responsive UI.
 
 **Key Features:**
 - Complete GitHub OAuth integration
@@ -181,10 +181,10 @@ No migration required - beta release with new features.
 ## Support
 
 For questions about releases and updates:
-- Check the [GitHub Issues](https://github.com/devlopersumit/DevSync-Developer-Workflow-Dashboard/issues)
+- Check the [GitHub Issues](https://github.com/devlopersumit/Syncly-Developer-Workflow-Dashboard/issues)
 - Review the [Documentation](README.md)
 - Contact the development team
 
 ---
 
-**DevSync Team** 🚀
+**Syncly Team** 🚀

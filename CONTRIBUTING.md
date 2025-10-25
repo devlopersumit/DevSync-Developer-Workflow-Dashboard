@@ -1,6 +1,6 @@
-# Contributing to DevSync
+# Contributing to Syncly
 
-Thank you for your interest in contributing to DevSync! This document provides guidelines for contributing to the project.
+Thank you for your interest in contributing to Syncly! This document provides guidelines for contributing to the project.
 
 ## 🚀 Getting Started
 
@@ -14,8 +14,8 @@ Thank you for your interest in contributing to DevSync! This document provides g
 
 1. **Fork and Clone**
    ```bash
-   git clone https://github.com/your-username/DevSync-Developer-Workflow-Dashboard.git
-   cd DevSync-Developer-Workflow-Dashboard
+   git clone https://github.com/your-username/Syncly-Developer-Workflow-Dashboard.git
+   cd Syncly-Developer-Workflow-Dashboard
    ```
 
 2. **Install Dependencies**
@@ -239,4 +239,4 @@ Instances of abusive behavior may be reported to the project maintainers.
 
 ---
 
-Thank you for contributing to DevSync! 🚀
+Thank you for contributing to Syncly! 🚀

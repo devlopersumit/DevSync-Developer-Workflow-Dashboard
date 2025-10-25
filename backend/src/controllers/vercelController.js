@@ -55,22 +55,57 @@ class VercelClient {
 const getVercelProjects = catchAsync(async (req, res) => {
   const { teamId } = req.query;
   
+  // If Vercel token not configured, return empty array
   if (!process.env.VERCEL_API_TOKEN) {
-    throw new AppError('Vercel API token not configured', 503);
+    logger.warn('Vercel API token not configured - returning empty projects');
+    return res.json({
+      status: 'success',
+      data: {
+        projects: [],
+        pagination: {}
+      }
+    });
   }
 
-  const vercelClient = new VercelClient(process.env.VERCEL_API_TOKEN);
-  const projects = await vercelClient.getProjects();
+  try {
+    const vercelClient = new VercelClient(process.env.VERCEL_API_TOKEN);
+    const projectsData = await vercelClient.getProjects();
 
-  logger.info(`Fetched ${projects.projects?.length || 0} Vercel projects`);
+    // Format projects with proper URLs
+    const projects = (projectsData.projects || []).map(project => {
+      // Get the production domain or fallback to project name
+      const domain = project.alias?.[0]?.domain || project.targets?.production?.alias?.[0] || `${project.name}.vercel.app`;
+      const link = domain.startsWith('http') ? domain : `https://${domain}`;
+      
+      return {
+        ...project,
+        link,
+        framework: project.framework || 'Unknown',
+        description: project.description || '',
+        updatedAt: project.updatedAt || project.createdAt
+      };
+    });
 
-  res.json({
-    status: 'success',
-    data: {
-      projects: projects.projects || [],
-      pagination: projects.pagination || {}
-    }
-  });
+    logger.info(`✅ Fetched ${projects.length} Vercel projects`);
+
+    res.json({
+      status: 'success',
+      data: {
+        projects,
+        pagination: projectsData.pagination || {}
+      }
+    });
+  } catch (error) {
+    logger.error('❌ Failed to fetch Vercel projects:', error);
+    // Return empty array instead of throwing error
+    res.json({
+      status: 'success',
+      data: {
+        projects: [],
+        pagination: {}
+      }
+    });
+  }
 });
 
 /**
@@ -148,48 +183,95 @@ const getDeployment = catchAsync(async (req, res) => {
  * Get deployment status summary
  */
 const getDeploymentStatus = catchAsync(async (req, res) => {
+  // If Vercel token not configured, return empty array instead of error
   if (!process.env.VERCEL_API_TOKEN) {
-    throw new AppError('Vercel API token not configured', 503);
+    logger.warn('Vercel API token not configured - returning empty deployments');
+    return res.json({
+      status: 'success',
+      data: {
+        deploymentStatus: []
+      }
+    });
   }
 
   const vercelClient = new VercelClient(process.env.VERCEL_API_TOKEN);
-  const projects = await vercelClient.getProjects();
+  
+  try {
+    const projects = await vercelClient.getProjects();
 
-  // Get deployment status for all projects
-  const deploymentStatus = await Promise.all(
-    (projects.projects || []).slice(0, 10).map(async (project) => {
-      try {
-        const deployments = await vercelClient.getDeployments(project.id);
-        const latestDeployment = deployments.deployments?.[0];
-        
-        return {
-          projectId: project.id,
-          projectName: project.name,
-          status: latestDeployment?.state || 'unknown',
-          url: latestDeployment?.url,
-          createdAt: latestDeployment?.createdAt,
-          updatedAt: latestDeployment?.updatedAt
-        };
-      } catch (error) {
-        logger.warn(`Failed to get deployments for project ${project.id}:`, error.message);
-        return {
-          projectId: project.id,
-          projectName: project.name,
-          status: 'error',
-          error: error.message
-        };
+    // Map Vercel state to our status format
+    const mapVercelState = (state) => {
+      const stateMap = {
+        'READY': 'READY',
+        'ERROR': 'ERROR',
+        'BUILDING': 'BUILDING',
+        'QUEUED': 'BUILDING',
+        'INITIALIZING': 'BUILDING',
+        'CANCELED': 'ERROR'
+      };
+      return stateMap[state] || 'UNKNOWN';
+    };
+
+    // Get deployment status for all projects
+    const deploymentStatus = await Promise.all(
+      (projects.projects || []).map(async (project) => {
+        try {
+          const deployments = await vercelClient.getDeployments(project.id);
+          const latestDeployment = deployments.deployments?.[0];
+          
+          // Format URL with protocol
+          let deploymentUrl = null;
+          if (latestDeployment?.url) {
+            deploymentUrl = latestDeployment.url.startsWith('http') 
+              ? latestDeployment.url 
+              : `https://${latestDeployment.url}`;
+          }
+          
+          return {
+            id: latestDeployment?.uid || project.id,
+            projectId: project.id,
+            projectName: project.name,
+            status: mapVercelState(latestDeployment?.state || 'UNKNOWN'),
+            url: deploymentUrl,
+            branch: latestDeployment?.meta?.githubCommitRef || 'main',
+            createdAt: latestDeployment?.createdAt || project.createdAt,
+            updatedAt: latestDeployment?.ready || latestDeployment?.createdAt || project.updatedAt
+          };
+        } catch (error) {
+          logger.warn(`Failed to get deployments for project ${project.id}:`, error.message);
+          return {
+            id: project.id,
+            projectId: project.id,
+            projectName: project.name,
+            status: 'ERROR',
+            url: null,
+            branch: 'main',
+            createdAt: project.createdAt,
+            updatedAt: project.updatedAt,
+            error: error.message
+          };
+        }
+      })
+    );
+
+    logger.info(`✅ Generated deployment status for ${deploymentStatus.length} projects`);
+
+    res.json({
+      status: 'success',
+      data: {
+        deploymentStatus
       }
-    })
-  );
-
-  logger.info(`Generated deployment status for ${deploymentStatus.length} projects`);
-
-  res.json({
-    status: 'success',
-    data: {
-      deploymentStatus
-    }
-  });
+    });
+  } catch (error) {
+    logger.error('❌ Failed to fetch Vercel projects:', error);
+    // Return empty array instead of throwing error
+    res.json({
+      status: 'success',
+      data: {
+        deploymentStatus: []
+      }
+    });
+  }
 });
 
 module.exports = {

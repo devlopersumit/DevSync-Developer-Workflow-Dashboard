@@ -137,13 +137,13 @@ const Landing = () => {
       name: 'Sarah Chen',
       role: 'Senior Developer at TechCorp',
       avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face',
-      content: 'DevSync has completely transformed how we manage our development workflow. The unified dashboard saves us hours every week.'
+      content: 'Syncly has completely transformed how we manage our development workflow. The unified dashboard saves us hours every week.'
     },
     {
       name: 'Marcus Rodriguez',
       role: 'Engineering Lead at StartupXYZ',
       avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face',
-      content: 'Finally, a tool that brings everything together. Our team productivity has increased by 40% since using DevSync.'
+      content: 'Finally, a tool that brings everything together. Our team productivity has increased by 40% since using Syncly.'
     },
     {
       name: 'Emily Watson',
@@ -168,7 +168,7 @@ const Landing = () => {
               transition={{ duration: 0.6 }}
             >
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-4 sm:mb-6 leading-tight">
-                DevSync is a purpose-built tool for
+                Syncly is a purpose-built tool for
                 <span className="text-blue-600 dark:text-blue-400 block sm:inline"> developer workflows</span>
               </h1>
               
@@ -192,12 +192,19 @@ const Landing = () => {
                   </Link>
                 </Button>
               ) : (
-                <Button size="lg" className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 text-sm sm:text-base font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center" asChild>
-                  <Link to="/login" className="flex items-center">
-                    <Github className="h-4 w-4 mr-2" />
-                    Start building
-                  </Link>
-                </Button>
+                <>
+                  <Button size="lg" className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 text-sm sm:text-base font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center" asChild>
+                    <Link to="/signup" className="flex items-center">
+                      <Github className="h-4 w-4 mr-2" />
+                      Get Started
+                    </Link>
+                  </Button>
+                  <Button variant="outline" size="lg" className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 text-sm sm:text-base font-semibold border-gray-300 hover:border-gray-400 text-gray-700 hover:text-gray-900 shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center" asChild>
+                    <Link to="/login" className="flex items-center">
+                      Sign In
+                    </Link>
+                  </Button>
+                </>
               )}
             </motion.div>
 
@@ -263,7 +270,7 @@ const Landing = () => {
               <span className="bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 bg-clip-text text-transparent block sm:inline"> development teams</span>
             </h2>
             <p className="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed px-4 sm:px-0">
-              DevSync is shaped by the practices and principles that distinguish world-class 
+              Syncly is shaped by the practices and principles that distinguish world-class 
               development teams from the rest: relentless focus, fast execution, and a commitment to quality.
             </p>
           </motion.div>
@@ -396,7 +403,7 @@ const Landing = () => {
             className="text-center mb-12 sm:mb-16"
           >
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-3 sm:mb-4 px-4 sm:px-0">
-              How DevSync Solves These Problems
+              How Syncly Solves These Problems
             </h2>
             <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto px-4 sm:px-0">
               One unified dashboard that brings everything together, 
@@ -450,7 +457,7 @@ const Landing = () => {
               Plan the present. Build the future.
             </h2>
             <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 mb-8 sm:mb-10 max-w-2xl mx-auto px-4 sm:px-0">
-              Join thousands of developers who are already using DevSync to manage their projects more efficiently.
+              Join thousands of developers who are already using Syncly to manage their projects more efficiently.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4">
               {isAuthenticated ? (
@@ -461,12 +468,19 @@ const Landing = () => {
                   </Link>
                 </Button>
               ) : (
-                <Button size="lg" className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 text-sm sm:text-base font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center" asChild>
-                  <Link to="/login" className="flex items-center">
-                    <Github className="h-4 w-4 mr-2" />
-                    Get started
-                  </Link>
-                </Button>
+                <>
+                  <Button size="lg" className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 text-sm sm:text-base font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center" asChild>
+                    <Link to="/signup" className="flex items-center">
+                      <Github className="h-4 w-4 mr-2" />
+                      Get Started
+                    </Link>
+                  </Button>
+                  <Button variant="outline" size="lg" className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 text-sm sm:text-base font-semibold border-gray-300 hover:border-gray-400 text-gray-700 hover:text-gray-900 shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center" asChild>
+                    <Link to="/login" className="flex items-center">
+                      Sign In
+                    </Link>
+                  </Button>
+                </>
               )}
             </div>
           </motion.div>
@@ -483,7 +497,7 @@ const Landing = () => {
                 <div className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 bg-blue-600 rounded-lg sm:rounded-xl">
                   <Github className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
                 </div>
-                <span className="text-xl sm:text-2xl font-bold">DevSync</span>
+                <span className="text-xl sm:text-2xl font-bold">Syncly</span>
               </div>
               <p className="text-gray-400 dark:text-gray-500 text-sm sm:text-base md:text-lg max-w-2xl px-4 sm:px-0">
                 The unified development dashboard for modern teams.
@@ -546,7 +560,7 @@ const Landing = () => {
             {/* Copyright */}
             <div className="border-t border-gray-800 dark:border-gray-700 pt-4 sm:pt-6 w-full">
               <p className="text-gray-400 dark:text-gray-500 text-xs sm:text-sm">
-                &copy; 2024 DevSync. All rights reserved.
+                &copy; 2024 Syncly. All rights reserved.
               </p>
             </div>
           </div>

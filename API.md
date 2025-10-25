@@ -1,6 +1,6 @@
-# DevSync API Documentation
+# Syncly API Documentation
 
-Complete API documentation for the DevSync backend services.
+Complete API documentation for the Syncly backend services.
 
 ## Base URL
 
@@ -11,7 +11,7 @@ Production: https://your-backend-domain.onrender.com
 
 ## Authentication
 
-DevSync uses JWT (JSON Web Tokens) for authentication. Include the token in the Authorization header:
+Syncly uses JWT (JSON Web Tokens) for authentication. Include the token in the Authorization header:
 
 ```http
 Authorization: Bearer <your-jwt-token>
@@ -53,7 +53,7 @@ Check server health status.
 ```json
 {
   "status": "OK",
-  "message": "DevSync Backend is running",
+  "message": "Syncly Backend is running",
   "timestamp": "2024-10-22T10:30:00.000Z",
   "version": "1.0.0"
 }
@@ -468,7 +468,7 @@ Many endpoints support filtering and sorting:
 
 ## Webhooks
 
-DevSync supports webhooks for real-time updates:
+Syncly supports webhooks for real-time updates:
 
 ### Webhook Events
 - `repository.created` - New repository
@@ -503,14 +503,14 @@ DevSync supports webhooks for real-time updates:
 
 ### JavaScript/Node.js
 ```bash
-npm install devsync-api
+npm install syncly-api
 ```
 
 ```javascript
-import DevSync from 'devsync-api';
+import Syncly from 'syncly-api';
 
-const client = new DevSync({
-  apiUrl: 'https://api.devsync.com',
+const client = new Syncly({
+  apiUrl: 'https://api.syncly.com',
   token: 'your-jwt-token'
 });
 
@@ -520,14 +520,14 @@ const repos = await client.repos.list();
 
 ### Python
 ```bash
-pip install devsync-api
+pip install syncly-api
 ```
 
 ```python
-from devsync import DevSync
+from syncly import Syncly
 
-client = DevSync(
-    api_url='https://api.devsync.com',
+client = Syncly(
+    api_url='https://api.syncly.com',
     token='your-jwt-token'
 )
 
@@ -540,19 +540,19 @@ repos = client.repos.list()
 ### Get User Repositories
 ```bash
 curl -H "Authorization: Bearer <token>" \
-     "https://api.devsync.com/api/repos"
+     "https://api.syncly.com/api/repos"
 ```
 
 ### Get Repository Commits
 ```bash
 curl -H "Authorization: Bearer <token>" \
-     "https://api.devsync.com/api/repos/johndoe/my-project/commits"
+     "https://api.syncly.com/api/repos/johndoe/my-project/commits"
 ```
 
 ### Get Pull Requests
 ```bash
 curl -H "Authorization: Bearer <token>" \
-     "https://api.devsync.com/api/repos/johndoe/my-project/pulls?state=open"
+     "https://api.syncly.com/api/repos/johndoe/my-project/pulls?state=open"
 ```
 
 ## Support
@@ -560,9 +560,9 @@ curl -H "Authorization: Bearer <token>" \
 For API support:
 - **Documentation**: Check this documentation
 - **Issues**: Create GitHub issues
-- **Email**: [api@devsync.com](mailto:api@devsync.com)
+- **Email**: [api@syncly.com](mailto:api@syncly.com)
 - **Discord**: Join our Discord community
 
 ---
 
-**DevSync API Team** 🚀
+**Syncly API Team** 🚀

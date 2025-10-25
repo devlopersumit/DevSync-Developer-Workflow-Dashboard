@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Custom build script for DevSync Frontend
+ * Custom build script for Syncly Frontend
  * This script handles build optimization and asset management
  */
 
@@ -9,7 +9,7 @@ const { execSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
-console.log('🚀 Starting DevSync Frontend build process...');
+console.log('🚀 Starting Syncly Frontend build process...');
 
 try {
   // Check if .env file exists
@@ -76,4 +76,4 @@ try {
   process.exit(1);
 }
 
-console.log('🎉 DevSync Frontend build completed successfully!');
+console.log('🎉 Syncly Frontend build completed successfully!');

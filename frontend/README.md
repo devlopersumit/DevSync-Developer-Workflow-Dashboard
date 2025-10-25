@@ -1,6 +1,6 @@
-# DevSync Frontend
+# Syncly Frontend
 
-React frontend application for the DevSync Developer Workflow Dashboard.
+React frontend application for the Syncly Developer Workflow Dashboard.
 
 ## 🚀 Features
 

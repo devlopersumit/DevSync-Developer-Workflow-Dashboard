@@ -15,7 +15,7 @@ import {
   AlertCircle,
   ArrowLeft
 } from 'lucide-react'
-import { api } from '../lib/api'
+import { apiClient } from '../lib/api'
 import CommitList from '../components/CommitList'
 import PRList from '../components/PRList'
 import DeploymentStatus from '../components/DeploymentStatus'
@@ -44,26 +44,26 @@ const RepoDetail = () => {
     try {
       setLoading(true)
       const [repoResponse, commitsResponse, prsResponse, deploymentResponse] = await Promise.allSettled([
-        api.get(`/api/repos/${owner}/${repo}`),
-        api.get(`/api/repos/${owner}/${repo}/commits?perPage=10`),
-        api.get(`/api/repos/${owner}/${repo}/pulls?perPage=10`),
-        api.get(`/api/repos/${owner}/${repo}/deployment-status`)
+        apiClient.getRepository(owner, repo),
+        apiClient.getRepositoryCommits(owner, repo, 1, 10),
+        apiClient.getRepositoryPullRequests(owner, repo, 'all', 1, 10),
+        apiClient.getDeploymentStatus()
       ])
 
       if (repoResponse.status === 'fulfilled') {
-        setRepoData(repoResponse.value.data)
+        setRepoData(repoResponse.value)
       }
 
       if (commitsResponse.status === 'fulfilled') {
-        setCommits(commitsResponse.value.data.commits)
+        setCommits(commitsResponse.value.commits)
       }
 
       if (prsResponse.status === 'fulfilled') {
-        setPullRequests(prsResponse.value.data.pullRequests)
+        setPullRequests(prsResponse.value.pullRequests)
       }
 
       if (deploymentResponse.status === 'fulfilled') {
-        setDeploymentStatus(deploymentResponse.value.data)
+        setDeploymentStatus(deploymentResponse.value)
       }
     } catch (err) {
       console.error('Error fetching repo data:', err)

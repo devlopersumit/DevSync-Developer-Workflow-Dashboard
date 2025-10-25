@@ -1,5 +1,5 @@
 /**
- * Rate limiting middleware for DevSync API
+ * Rate limiting middleware for Syncly API
  * Implements token bucket algorithm for API rate limiting
  */
 

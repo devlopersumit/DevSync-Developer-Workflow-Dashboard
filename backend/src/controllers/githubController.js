@@ -34,6 +34,52 @@ const getUserRepositories = catchAsync(async (req, res) => {
 });
 
 /**
+ * Get user's GitHub statistics (real-time data)
+ */
+const getUserStats = catchAsync(async (req, res) => {
+  const userId = req.user._id;
+
+  const user = await User.findById(userId);
+  if (!user || !user.accessToken) {
+    throw new AppError('GitHub access token not found', 401);
+  }
+
+  const githubClient = new GitHubClient(user.accessToken);
+  
+  // Fetch real-time statistics with error handling
+  const [repositories, totalCommits] = await Promise.all([
+    githubClient.getUserRepos(1, 100).catch(err => {
+      logger.warn('Failed to fetch repositories:', err.message);
+      return [];
+    }),
+    githubClient.getUserTotalCommits().catch(err => {
+      logger.warn('Failed to fetch total commits:', err.message);
+      return 0;
+    })
+  ]);
+
+  // Calculate real statistics with fallbacks
+  const totalRepos = repositories?.length || 0;
+  const openIssues = repositories?.reduce((sum, repo) => sum + (repo.open_issues_count || 0), 0) || 0;
+  const totalStars = repositories?.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0) || 0;
+  const totalForks = repositories?.reduce((sum, repo) => sum + (repo.forks_count || 0), 0) || 0;
+
+  logger.info(`Fetched real stats for user: ${user.username} - Repos: ${totalRepos}, Commits: ${totalCommits}, Stars: ${totalStars}`);
+
+  res.json({
+    status: 'success',
+    data: {
+      totalRepos,
+      totalCommits,
+      openIssues,
+      totalStars,
+      totalForks,
+      lastUpdated: new Date().toISOString()
+    }
+  });
+});
+
+/**
  * Get specific repository details
  */
 const getRepository = catchAsync(async (req, res) => {
@@ -217,6 +263,7 @@ const getUserActivity = catchAsync(async (req, res) => {
 
 module.exports = {
   getUserRepositories,
+  getUserStats,
   getRepository,
   getRepositoryCommits,
   getRepositoryPullRequests,

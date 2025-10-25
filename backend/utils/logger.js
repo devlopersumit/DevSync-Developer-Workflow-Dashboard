@@ -1,5 +1,5 @@
 /**
- * Logging utility for DevSync Backend
+ * Logging utility for Syncly Backend
  * Provides structured logging with different levels and formats
  */
 

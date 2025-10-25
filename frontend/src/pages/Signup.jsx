@@ -128,7 +128,7 @@ const Signup = () => {
               <div className="flex items-center justify-center w-12 h-12 bg-blue-600 rounded-xl">
                 <Github className="h-7 w-7 text-white" />
               </div>
-              <span className="text-2xl font-bold text-gray-900">DevSync</span>
+              <span className="text-2xl font-bold text-gray-900">Syncly</span>
             </div>
             
             <h1 className="text-4xl font-bold text-gray-900 mb-6">
@@ -194,7 +194,7 @@ const Signup = () => {
                 <Github className="h-8 w-8 text-white" />
               </div>
               <h2 className="text-2xl font-bold text-gray-900">Create Your Account</h2>
-              <p className="text-gray-600 mt-2">Join DevSync and streamline your development workflow</p>
+              <p className="text-gray-600 mt-2">Join Syncly and streamline your development workflow</p>
             </div>
 
             <Card className="shadow-xl border-0">

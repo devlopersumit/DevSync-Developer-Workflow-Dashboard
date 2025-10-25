@@ -1,6 +1,6 @@
-# DevSync Backend
+# Syncly Backend
 
-Express.js backend server for the DevSync Developer Workflow Dashboard.
+Express.js backend server for the Syncly Developer Workflow Dashboard.
 
 ## 🚀 Features
 
@@ -77,7 +77,7 @@ backend/
 
 ```env
 # Database
-MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/devsync
+MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/syncly
 
 # Authentication
 JWT_SECRET=your_super_secret_jwt_key_here

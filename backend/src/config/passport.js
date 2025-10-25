@@ -25,34 +25,8 @@ passport.use(new GitHubStrategy({
       refreshToken: refreshToken
     };
 
-    // Find existing user or create new one
-    let user = await User.findOne({ githubId: profile.id });
-    
-    if (user) {
-      // Update existing user's access token and last login
-      user.accessToken = accessToken;
-      user.refreshToken = refreshToken;
-      user.lastLogin = new Date();
-      await user.save();
-      
-      logger.info(`Updated existing user: ${user.username}`);
-    } else {
-      // Create new user
-      user = new User({
-        githubId: profile.id,
-        username: profile.username,
-        displayName: profile.displayName || profile.username,
-        email: profile.emails?.[0]?.value || '',
-        avatar: profile.photos?.[0]?.value || '',
-        accessToken: accessToken,
-        refreshToken: refreshToken
-      });
-      
-      await user.save();
-      logger.info(`Created new user: ${user.username}`);
-    }
-
-    return done(null, user);
+    // Return user data to callback controller
+    return done(null, userData);
   } catch (error) {
     logger.error('GitHub OAuth error:', error);
     return done(error, null);
@@ -63,20 +37,17 @@ passport.use(new GitHubStrategy({
  * Serialize user for session
  */
 passport.serializeUser((user, done) => {
-  done(null, user._id);
+  // For OAuth, we don't need to serialize to database ID
+  // Just pass the user data directly
+  done(null, user);
 });
 
 /**
  * Deserialize user from session
  */
-passport.deserializeUser(async (id, done) => {
-  try {
-    const user = await User.findById(id).select('-accessToken -refreshToken');
-    done(null, user);
-  } catch (error) {
-    logger.error('Passport deserialize error:', error);
-    done(error, null);
-  }
+passport.deserializeUser((user, done) => {
+  // User data is already available from serialize
+  done(null, user);
 });
 
 module.exports = passport;

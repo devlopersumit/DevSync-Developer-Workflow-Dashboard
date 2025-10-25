@@ -50,6 +50,11 @@ router.get('/github/activity',
   githubController.getUserActivity
 );
 
+router.get('/github/stats', 
+  authenticateToken, 
+  githubController.getUserStats
+);
+
 // Vercel routes
 router.get('/vercel/projects', 
   authenticateToken, 

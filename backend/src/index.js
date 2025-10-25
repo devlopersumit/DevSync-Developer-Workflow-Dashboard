@@ -39,7 +39,8 @@ class Server {
       contentSecurityPolicy: {
         directives: {
           defaultSrc: ["'self'"],
-          styleSrc: ["'self'", "'unsafe-inline'"],
+          styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+          fontSrc: ["'self'", "https://fonts.gstatic.com"],
           scriptSrc: ["'self'"],
           imgSrc: ["'self'", "data:", "https:"],
         },
@@ -96,7 +97,7 @@ class Server {
    */
   async initializeDatabase() {
     try {
-      const mongoUri = process.env.MONGO_URI || 'mongodb://localhost:27017/devsync';
+      const mongoUri = process.env.MONGO_URI || 'mongodb://localhost:27017/syncly';
       
       await mongoose.connect(mongoUri, {
         useNewUrlParser: true,
@@ -135,7 +136,7 @@ class Server {
     this.app.get('/health', (req, res) => {
       res.json({
         status: 'OK',
-        message: 'DevSync Backend is running',
+        message: 'Syncly Backend is running',
         timestamp: new Date().toISOString(),
         environment: process.env.NODE_ENV || 'development',
         version: process.env.npm_package_version || '1.0.0'
@@ -162,7 +163,7 @@ class Server {
    */
   start() {
     this.app.listen(this.port, () => {
-      logger.info(`🚀 DevSync Backend running on port ${this.port}`);
+      logger.info(`🚀 Syncly Backend running on port ${this.port}`);
       logger.info(`📊 Health check: http://localhost:${this.port}/health`);
       logger.info(`🌍 Environment: ${process.env.NODE_ENV || 'development'}`);
     });

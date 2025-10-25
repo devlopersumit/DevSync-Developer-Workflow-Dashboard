@@ -135,7 +135,7 @@ Add any other information that might be helpful.
 - [ ] Search existing issues
 - [ ] Check the documentation
 - [ ] Verify it's not a duplicate
-- [ ] Ensure it's related to DevSync
+- [ ] Ensure it's related to Syncly
 
 ### Issue Requirements
 - [ ] Clear title
@@ -176,7 +176,7 @@ Issues will be labeled with:
 Issues will be closed when:
 - The issue is resolved
 - The issue is a duplicate
-- The issue is not related to DevSync
+- The issue is not related to Syncly
 - The issue lacks sufficient information
 - The issue is not reproducible
 
@@ -275,4 +275,4 @@ Issues can be reopened if:
 
 ---
 
-**Thank you for helping improve DevSync!** 🚀
+**Thank you for helping improve Syncly!** 🚀

@@ -246,4 +246,4 @@ If this PR needs to be rolled back, describe the rollback plan:
 
 ---
 
-**Thank you for contributing to DevSync!** 🚀
+**Thank you for contributing to Syncly!** 🚀

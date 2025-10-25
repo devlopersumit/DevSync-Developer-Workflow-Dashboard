@@ -1,15 +1,24 @@
-# DevSync - Developer Workflow Dashboard
+# Syncly - Developer Workflow Dashboard
 
 A unified dashboard for GitHub repositories, commits, pull requests, and Vercel deployments. Built for modern development teams who want to streamline their workflow.
 
 ## 🚀 Features
 
+### ✅ Core Features
 - **GitHub Integration**: View repositories, commits, and pull requests
 - **Vercel Deployment Status**: Track deployment statuses and build logs
 - **Real-time Updates**: Get notified about failed builds and deployment issues
 - **Dark Mode**: Beautiful dark/light mode toggle
 - **Responsive Design**: Works perfectly on desktop and mobile
 - **OAuth Authentication**: Secure GitHub OAuth integration
+
+### 🎯 Dashboard Features
+- **Repository Overview**: See all your GitHub repositories in one place
+- **Commit Tracking**: Monitor recent commits with detailed information
+- **Pull Request Management**: Track open and closed pull requests
+- **Deployment Monitoring**: Real-time Vercel deployment status
+- **Analytics**: Development activity insights and statistics
+- **Team Collaboration**: Share insights with your development team
 
 ## 🛠️ Tech Stack
 
@@ -32,7 +41,7 @@ A unified dashboard for GitHub repositories, commits, pull requests, and Vercel 
 
 ### Prerequisites
 - Node.js 18+ 
-- MongoDB Atlas account
+- MongoDB (local or Atlas)
 - GitHub OAuth app
 - Vercel account (optional)
 
@@ -40,48 +49,65 @@ A unified dashboard for GitHub repositories, commits, pull requests, and Vercel 
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/devlopersumit/DevSync-Developer-Workflow-Dashboard.git
-   cd DevSync-Developer-Workflow-Dashboard
+   git clone https://github.com/devlopersumit/Syncly-Developer-Workflow-Dashboard.git
+   cd Syncly-Developer-Workflow-Dashboard
    ```
 
-2. **Backend Setup**
+2. **Install Dependencies**
    ```bash
+   # Backend
    cd backend
    npm install
-   cp .env.example .env
-   # Edit .env with your credentials
-   npm run dev
-   ```
-
-3. **Frontend Setup**
-   ```bash
-   cd frontend
+   
+   # Frontend
+   cd ../frontend
    npm install
-   npm run dev
    ```
 
-4. **Environment Variables**
+3. **Environment Setup**
 
    **Backend (.env)**
    ```env
-   MONGO_URI=your_mongodb_connection_string
-   JWT_SECRET=your_jwt_secret
+   MONGO_URI=mongodb://localhost:27017/syncly
+   JWT_SECRET=your_super_secret_jwt_key_here
    GITHUB_CLIENT_ID=your_github_client_id
    GITHUB_CLIENT_SECRET=your_github_client_secret
    GITHUB_OAUTH_CALLBACK_URL=http://localhost:4000/auth/github/callback
    FRONTEND_URL=http://localhost:5173
    NODE_ENV=development
+   PORT=4000
+   VERCEL_API_TOKEN=your_vercel_api_token (optional)
    ```
 
    **Frontend (.env)**
    ```env
    VITE_API_URL=http://localhost:4000
+   VITE_GITHUB_CLIENT_ID=your_github_client_id (optional)
+   VITE_NODE_ENV=development
    ```
+
+4. **Start the Application**
+   ```bash
+   # Terminal 1 - Backend
+   cd backend
+   npm run dev
+   
+   # Terminal 2 - Frontend
+   cd frontend
+   npm run dev
+   ```
+
+5. **Access the Application**
+   - Frontend: http://localhost:5173
+   - Backend API: http://localhost:4000
+   - Health Check: http://localhost:4000/health
+
+> 📖 **Detailed Setup Guide**: See [SETUP.md](SETUP.md) for comprehensive setup instructions including GitHub OAuth configuration and MongoDB setup.
 
 ## 📁 Project Structure
 
 ```
-DevSync/
+Syncly/
 ├── backend/
 │   ├── src/
 │   │   ├── controllers/     # Route controllers

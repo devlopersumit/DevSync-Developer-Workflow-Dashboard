@@ -1,5 +1,5 @@
 {
-  "name": "devsync",
+  "name": "syncly",
   "version": "1.0.0",
   "description": "Developer Workflow Dashboard - Unified GitHub and Vercel integration",
   "main": "index.js",
@@ -30,7 +30,7 @@
     "typescript",
     "tailwindcss"
   ],
-  "author": "DevSync Team",
+  "author": "Syncly Team",
   "license": "MIT",
   "devDependencies": {
     "concurrently": "^8.2.0"
@@ -41,10 +41,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/devsync/devsync.git"
+    "url": "https://github.com/syncly/syncly.git"
   },
   "bugs": {
-    "url": "https://github.com/devsync/devsync/issues"
+    "url": "https://github.com/syncly/syncly/issues"
   },
-  "homepage": "https://github.com/devsync/devsync#readme"
+  "homepage": "https://github.com/syncly/syncly#readme"
 }

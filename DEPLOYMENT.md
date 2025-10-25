@@ -1,10 +1,10 @@
-# DevSync Deployment Guide
+# Syncly Deployment Guide
 
-Complete guide for deploying DevSync to production environments.
+Complete guide for deploying Syncly to production environments.
 
 ## 🚀 Deployment Overview
 
-DevSync consists of two main components:
+Syncly consists of two main components:
 - **Frontend**: React application (deploy to Vercel)
 - **Backend**: Node.js API server (deploy to Render)
 
@@ -32,14 +32,14 @@ DevSync consists of two main components:
 
 ### 2. Configure Database
 ```bash
-# Database name: devsync
+# Database name: syncly
 # Collections will be created automatically
 ```
 
 ### 3. Get Connection String
 ```bash
 # Example connection string
-mongodb+srv://username:password@cluster.mongodb.net/devsync
+mongodb+srv://username:password@cluster.mongodb.net/syncly
 ```
 
 ## 🔐 GitHub OAuth Setup
@@ -48,7 +48,7 @@ mongodb+srv://username:password@cluster.mongodb.net/devsync
 - Go to GitHub Settings > Developer settings > OAuth Apps
 - Click "New OAuth App"
 - Fill in the details:
-  - **Application name**: DevSync
+  - **Application name**: Syncly
   - **Homepage URL**: `https://your-frontend-domain.vercel.app`
   - **Authorization callback URL**: `https://your-backend-domain.onrender.com/auth/github/callback`
 
@@ -111,7 +111,7 @@ Node
 ### 3. Environment Variables
 Add these environment variables in Render:
 ```env
-MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/devsync
+MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/syncly
 JWT_SECRET=your_super_secret_jwt_key_here
 GITHUB_CLIENT_ID=your_github_client_id
 GITHUB_CLIENT_SECRET=your_github_client_secret

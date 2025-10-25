@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * DevSync Development Setup Script
+ * Syncly Development Setup Script
  * Automates the setup process for new developers
  */
 
@@ -45,7 +45,7 @@ const createEnvFiles = () => {
   // Backend .env
   const backendEnvPath = path.join(__dirname, '..', 'backend', '.env');
   if (!fs.existsSync(backendEnvPath)) {
-    const backendEnvContent = `MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/devsync
+    const backendEnvContent = `MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/syncly
 JWT_SECRET=your-super-secret-jwt-key-here
 GITHUB_CLIENT_ID=your-github-client-id
 GITHUB_CLIENT_SECRET=your-github-client-secret
@@ -117,7 +117,7 @@ const displayNextSteps = () => {
 };
 
 const main = () => {
-  log('🚀 DevSync Development Setup', 'bold');
+  log('🚀 Syncly Development Setup', 'bold');
   log('============================', 'bold');
   
   checkNodeVersion();

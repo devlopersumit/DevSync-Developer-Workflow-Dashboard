@@ -34,7 +34,7 @@ Examples of unacceptable behavior include:
 ### Reporting
 If you experience or witness unacceptable behavior, please report it by:
 
-1. **Email**: [conduct@devsync.com](mailto:conduct@devsync.com)
+1. **Email**: [conduct@syncly.com](mailto:conduct@syncly.com)
 2. **GitHub**: Create a private issue
 3. **Direct Message**: Contact project maintainers
 
@@ -56,7 +56,7 @@ Unacceptable behavior will not be tolerated. Consequences may include:
 
 This Code of Conduct applies to:
 
-- **Project spaces**: All DevSync project spaces
+- **Project spaces**: All Syncly project spaces
 - **Public spaces**: When representing the project
 - **Community spaces**: Online and offline interactions
 - **Private spaces**: When the behavior affects the community
@@ -101,7 +101,7 @@ We are committed to creating an inclusive environment where:
 ## Accessibility
 
 ### Our Commitment
-We are committed to making DevSync accessible to everyone:
+We are committed to making Syncly accessible to everyone:
 
 - **Accessible Design**: Following WCAG guidelines
 - **Inclusive Documentation**: Clear and comprehensive docs
@@ -189,7 +189,7 @@ This Code of Conduct may be updated to reflect:
 ## Contact Information
 
 ### Primary Contacts
-- **Email**: [conduct@devsync.com](mailto:conduct@devsync.com)
+- **Email**: [conduct@syncly.com](mailto:conduct@syncly.com)
 - **GitHub**: Project maintainers
 - **Discord**: Community moderators
 
@@ -217,4 +217,4 @@ This Code of Conduct is adapted from the [Contributor Covenant](https://www.cont
 
 ---
 
-**Thank you for helping make DevSync a welcoming and inclusive community!** 🌟
+**Thank you for helping make Syncly a welcoming and inclusive community!** 🌟
