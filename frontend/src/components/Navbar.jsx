@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { Fragment } from 'react'
+import { Fragment, useState } from 'react'
 import { Menu, Transition } from '@headlessui/react'
 import { 
   Github, 
@@ -12,7 +12,9 @@ import {
   BarChart3,
   Code,
   GitBranch,
-  Zap
+  Zap,
+  Menu as MenuIcon,
+  X
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useDarkMode } from '../hooks/useDarkMode.jsx'
@@ -25,6 +27,7 @@ const Navbar = () => {
   const { user, logout, isAuthenticated } = useAuth()
   const { darkMode, toggleDarkMode } = useDarkMode()
   const location = useLocation()
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const isActive = (path) => {
     return location.pathname === path
@@ -77,6 +80,21 @@ const Navbar = () => {
           <div className="flex items-center space-x-3">
             {isAuthenticated ? (
               <>
+                {/* Mobile menu button */}
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                  className="md:hidden p-2"
+                  aria-label="Toggle mobile menu"
+                >
+                  {mobileMenuOpen ? (
+                    <X className="h-5 w-5" />
+                  ) : (
+                    <MenuIcon className="h-5 w-5" />
+                  )}
+                </Button>
+
                 {/* Dark mode toggle */}
                 <Button
                   variant="ghost"
@@ -182,6 +200,33 @@ const Navbar = () => {
           </div>
         </div>
       </div>
+
+      {/* Mobile Navigation Menu */}
+      {isAuthenticated && mobileMenuOpen && (
+        <div className="md:hidden bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+          <div className="px-4 py-2 space-y-1">
+            {navigation.map((item) => {
+              const Icon = item.icon
+              return (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={cn(
+                    'flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors',
+                    isActive(item.href)
+                      ? 'bg-blue-50 dark:bg-blue-900 text-blue-700 dark:text-blue-300'
+                      : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-700'
+                  )}
+                >
+                  <Icon className="h-5 w-5" />
+                  <span>{item.name}</span>
+                </Link>
+              )
+            })}
+          </div>
+        </div>
+      )}
     </nav>
   )
 }

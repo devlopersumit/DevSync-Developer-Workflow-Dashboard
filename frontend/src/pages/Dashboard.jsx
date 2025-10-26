@@ -464,15 +464,15 @@ const Dashboard = () => {
                       <Card className="hover:shadow-md transition-shadow">
                         <CardContent className="p-4">
                           <div className="flex items-center justify-between mb-2">
-                            <h3 className="font-semibold text-sm truncate">{project.name}</h3>
+                            <h3 className="font-semibold text-sm truncate text-gray-900 dark:text-white">{project.name}</h3>
                             <Badge variant="secondary" size="sm">
                               {project.framework || 'Unknown'}
                             </Badge>
                           </div>
-                          <p className="text-xs text-gray-500 mb-3 line-clamp-2">
+                          <p className="text-xs text-gray-500 dark:text-gray-400 mb-3 line-clamp-2">
                             {project.description || 'No description available'}
                           </p>
-                          <div className="flex items-center justify-between text-xs text-gray-500">
+                          <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
                             <span>Updated {formatRelativeTime(project.updatedAt)}</span>
                             <Button
                               variant="ghost"
@@ -524,8 +524,8 @@ const Dashboard = () => {
                           'bg-gray-500'
                         }`} />
                         <div>
-                          <h4 className="font-medium text-sm">{deployment.projectName}</h4>
-                          <p className="text-xs text-gray-500">
+                          <h4 className="font-medium text-sm text-gray-900 dark:text-white">{deployment.projectName}</h4>
+                          <p className="text-xs text-gray-500 dark:text-gray-400">
                             {deployment.status === 'READY' ? 'Deployed successfully' :
                              deployment.status === 'BUILDING' ? 'Building...' :
                              deployment.status === 'ERROR' ? 'Deployment failed' :
@@ -543,7 +543,7 @@ const Dashboard = () => {
                             <ExternalLink className="h-3 w-3" />
                           </Button>
                         )}
-                        <span className="text-xs text-gray-500">
+                        <span className="text-xs text-gray-500 dark:text-gray-400">
                           {deployment.createdAt ? formatRelativeTime(deployment.createdAt) : 'Unknown'}
                         </span>
                       </div>
@@ -591,12 +591,22 @@ const Dashboard = () => {
                         }}
                       >
                         <div className="flex items-center space-x-3">
-                          <div className={`p-2 rounded-lg bg-${action.color}-100`}>
-                            <Icon className={`h-5 w-5 text-${action.color}-600`} />
+                          <div className={`p-2 rounded-lg ${
+                            action.color === 'blue' ? 'bg-blue-100 dark:bg-blue-900' :
+                            action.color === 'green' ? 'bg-green-100 dark:bg-green-900' :
+                            action.color === 'purple' ? 'bg-purple-100 dark:bg-purple-900' :
+                            'bg-gray-100 dark:bg-gray-800'
+                          }`}>
+                            <Icon className={`h-5 w-5 ${
+                              action.color === 'blue' ? 'text-blue-600 dark:text-blue-400' :
+                              action.color === 'green' ? 'text-green-600 dark:text-green-400' :
+                              action.color === 'purple' ? 'text-purple-600 dark:text-purple-400' :
+                              'text-gray-600 dark:text-gray-400'
+                            }`} />
                           </div>
                           <div className="text-left">
-                            <p className="font-medium">{action.title}</p>
-                            <p className="text-sm text-gray-600">{action.description}</p>
+                            <p className="font-medium text-gray-900 dark:text-white">{action.title}</p>
+                            <p className="text-sm text-gray-600 dark:text-gray-400">{action.description}</p>
                           </div>
                         </div>
                       </Button>
