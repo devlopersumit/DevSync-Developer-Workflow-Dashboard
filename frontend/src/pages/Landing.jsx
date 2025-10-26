@@ -333,7 +333,7 @@ const Landing = () => {
             <div className="inline-flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-4 bg-white rounded-xl sm:rounded-2xl px-6 sm:px-8 py-3 sm:py-4 shadow-lg border border-gray-200">
               <div className="flex items-center space-x-2">
                 <Star className="h-3 w-3 sm:h-4 sm:w-4 text-yellow-400" />
-                <span className="text-xs sm:text-sm font-medium text-gray-600">4.9/5 rating</span>
+                <span className="text-xs sm:text-sm font-medium text-gray-600">Built for developers</span>
               </div>
             </div>
           </motion.div>
