@@ -17,7 +17,7 @@ import ProtectedRoute from './components/ProtectedRoute'
 
 /**
  * Main App Component
- * Provides context providers and routing for the Syncly application
+ * Provides context providers and routing for the Synclly application
  */
 function App() {
   return (

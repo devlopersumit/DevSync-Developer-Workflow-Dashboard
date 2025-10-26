@@ -1,6 +1,6 @@
 /**
  * Application constants and configuration
- * Centralized constants for the Syncly frontend
+ * Centralized constants for the Synclly frontend
  */
 
 // API Configuration
@@ -35,16 +35,16 @@ export const THEME_CONFIG = {
   LIGHT: 'light',
   DARK: 'dark',
   AUTO: 'auto',
-  STORAGE_KEY: 'syncly-theme'
+  STORAGE_KEY: 'synclly-theme'
 }
 
 // Local Storage Keys
 export const STORAGE_KEYS = {
-  TOKEN: 'syncly-token',
-  USER: 'syncly-user',
-  THEME: 'syncly-theme',
-  PREFERENCES: 'syncly-preferences',
-  RECENT_REPOS: 'syncly-recent-repos'
+  TOKEN: 'synclly-token',
+  USER: 'synclly-user',
+  THEME: 'synclly-theme',
+  PREFERENCES: 'synclly-preferences',
+  RECENT_REPOS: 'synclly-recent-repos'
 }
 
 // API Endpoints

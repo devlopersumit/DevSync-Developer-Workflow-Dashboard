@@ -49,7 +49,7 @@ const LandingNav = () => {
             <div className="flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 bg-blue-600 rounded-lg">
               <Github className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
             </div>
-            <span className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">Syncly</span>
+            <span className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">Synclly</span>
           </div>
           
           {/* Desktop Navigation */}

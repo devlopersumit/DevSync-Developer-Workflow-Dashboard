@@ -27,7 +27,7 @@ const Notifications = () => {
         {
           id: 1,
           type: 'github',
-          title: 'Welcome to Syncly!',
+          title: 'Welcome to Synclly!',
           message: 'Your GitHub account is now connected. Start exploring your repositories!',
           time: new Date(),
           unread: true,

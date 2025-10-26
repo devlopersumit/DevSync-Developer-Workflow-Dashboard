@@ -49,7 +49,7 @@ const Navbar = () => {
             <div className="flex items-center justify-center w-8 h-8 bg-blue-600 rounded-lg">
               <Github className="h-5 w-5 text-white" />
             </div>
-            <span className="text-xl font-bold text-gray-900 dark:text-white">Syncly</span>
+            <span className="text-xl font-bold text-gray-900 dark:text-white">Synclly</span>
           </Link>
 
           {/* Navigation Links */}
