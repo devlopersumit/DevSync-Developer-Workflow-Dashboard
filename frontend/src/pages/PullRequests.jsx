@@ -149,7 +149,7 @@ const PullRequests = () => {
           action={
             <Button 
               onClick={() => {
-                const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:4000'
+                const apiUrl = import.meta.env.VITE_API_URL || 'https://syncly-backend-uh17.onrender.com'
                 window.location.href = `${apiUrl}/auth/github`
               }}
             >
