@@ -80,6 +80,7 @@ const Login = () => {
       window.location.href = '/dashboard'
     } catch (error) {
       console.error('Login error:', error)
+      console.error('Error response:', error.response?.data)
       setErrors({ general: error.response?.data?.message || 'Login failed. Please try again.' })
     } finally {
       setLoading(false)

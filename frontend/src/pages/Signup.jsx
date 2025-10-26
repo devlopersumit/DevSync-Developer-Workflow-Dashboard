@@ -89,6 +89,7 @@ const Signup = () => {
       window.location.href = '/dashboard'
     } catch (error) {
       console.error('Signup error:', error)
+      console.error('Error response:', error.response?.data)
       toast.error(error.response?.data?.message || 'Signup failed. Please try again.')
     } finally {
       setLoading(false)
