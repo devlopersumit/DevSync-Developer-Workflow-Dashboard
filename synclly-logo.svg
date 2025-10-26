@@ -1,0 +1,29 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Circle -->
+  <circle cx="100" cy="100" r="95" fill="#1e40af" stroke="#3b82f6" stroke-width="2"/>
+  
+  <!-- Inner Circle -->
+  <circle cx="100" cy="100" r="75" fill="#3b82f6" opacity="0.1"/>
+  
+  <!-- Main Sync Icon - Two Arrows -->
+  <g transform="translate(100, 100)">
+    <!-- Left Arrow -->
+    <path d="M-40,0 L-20,-15 L-20,-5 L20,-5 L20,5 L-20,5 L-20,15 Z" fill="#ffffff" opacity="0.9"/>
+    
+    <!-- Right Arrow -->
+    <path d="M40,0 L20,-15 L20,-5 L-20,-5 L-20,5 L20,5 L20,15 Z" fill="#ffffff" opacity="0.9"/>
+    
+    <!-- Center Dot -->
+    <circle cx="0" cy="0" r="8" fill="#ffffff"/>
+    
+    <!-- Connection Lines -->
+    <line x1="-30" y1="0" x2="-10" y2="0" stroke="#ffffff" stroke-width="3" opacity="0.7"/>
+    <line x1="10" y1="0" x2="30" y2="0" stroke="#ffffff" stroke-width="3" opacity="0.7"/>
+  </g>
+  
+  <!-- Text -->
+  <text x="100" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#ffffff">Synclly</text>
+  
+  <!-- Subtitle -->
+  <text x="100" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#ffffff" opacity="0.8">Developer Dashboard</text>
+</svg>

@@ -74,9 +74,10 @@ const Login = () => {
         password: formData.password
       })
       
-      // Store token and redirect
+      // Store token and trigger AuthContext update
       localStorage.setItem('token', response.token)
-      navigate('/dashboard')
+      // Force page reload to trigger AuthContext token detection
+      window.location.href = '/dashboard'
     } catch (error) {
       console.error('Login error:', error)
       setErrors({ general: error.response?.data?.message || 'Login failed. Please try again.' })
@@ -86,7 +87,7 @@ const Login = () => {
   }
 
   const handleGitHubLogin = () => {
-    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:4000'
+    const apiUrl = import.meta.env.VITE_API_URL || 'https://syncly-backend-uh17.onrender.com'
     window.location.href = `${apiUrl}/auth/github`
   }
 

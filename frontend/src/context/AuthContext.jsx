@@ -84,7 +84,7 @@ export const AuthProvider = ({ children }) => {
   }
 
   const login = () => {
-    window.location.href = `${import.meta.env.VITE_API_URL || 'http://localhost:4000'}/auth/github`
+    window.location.href = `${import.meta.env.VITE_API_URL || 'https://syncly-backend-uh17.onrender.com'}/auth/github`
   }
 
   const logout = async () => {

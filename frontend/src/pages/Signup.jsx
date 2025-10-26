@@ -82,8 +82,11 @@ const Signup = () => {
         password: formData.password
       })
       
-      toast.success('Account created successfully! Please sign in.')
-      navigate('/login')
+      // Store token and redirect to dashboard
+      localStorage.setItem('token', response.token)
+      toast.success('Account created successfully! Welcome to Synclly!')
+      // Force page reload to trigger AuthContext token detection
+      window.location.href = '/dashboard'
     } catch (error) {
       console.error('Signup error:', error)
       toast.error(error.response?.data?.message || 'Signup failed. Please try again.')
@@ -109,7 +112,7 @@ const Signup = () => {
   }
 
   const handleGitHubSignup = () => {
-    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:4000'
+    const apiUrl = import.meta.env.VITE_API_URL || 'https://syncly-backend-uh17.onrender.com'
     window.location.href = `${apiUrl}/auth/github`
   }
 
