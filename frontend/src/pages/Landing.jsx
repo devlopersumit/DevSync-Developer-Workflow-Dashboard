@@ -185,24 +185,31 @@ const Landing = () => {
               className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4 mb-12 sm:mb-16"
             >
               {isAuthenticated ? (
-                <Button size="lg" className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 text-sm sm:text-base font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center" asChild>
-                  <Link to="/dashboard" className="flex items-center">
-                    Open Dashboard
-                    <ArrowRight className="h-4 w-4 ml-2" />
-                  </Link>
+                <Button 
+                  size="lg" 
+                  className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 text-sm sm:text-base font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center min-h-[48px] touch-manipulation" 
+                  onClick={() => window.location.href = '/dashboard'}
+                >
+                  Open Dashboard
+                  <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
               ) : (
                 <>
-                  <Button size="lg" className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 text-sm sm:text-base font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center" asChild>
-                    <Link to="/signup" className="flex items-center">
-                      <Github className="h-4 w-4 mr-2" />
-                      Get Started
-                    </Link>
+                  <Button 
+                    size="lg" 
+                    className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 text-sm sm:text-base font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center min-h-[48px] touch-manipulation" 
+                    onClick={() => window.location.href = '/signup'}
+                  >
+                    <Github className="h-4 w-4 mr-2" />
+                    Get Started
                   </Button>
-                  <Button variant="outline" size="lg" className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 text-sm sm:text-base font-semibold border-gray-300 hover:border-gray-400 text-gray-700 hover:text-gray-900 shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center" asChild>
-                    <Link to="/login" className="flex items-center">
-                      Sign In
-                    </Link>
+                  <Button 
+                    variant="outline" 
+                    size="lg" 
+                    className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 text-sm sm:text-base font-semibold border-gray-300 hover:border-gray-400 text-gray-700 hover:text-gray-900 shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center min-h-[48px] touch-manipulation" 
+                    onClick={() => window.location.href = '/login'}
+                  >
+                    Sign In
                   </Button>
                 </>
               )}
@@ -461,24 +468,31 @@ const Landing = () => {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4">
               {isAuthenticated ? (
-                <Button size="lg" className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 text-sm sm:text-base font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center" asChild>
-                  <Link to="/dashboard" className="flex items-center">
-                    Open Dashboard
-                    <ArrowRight className="h-4 w-4 ml-2" />
-                  </Link>
+                <Button 
+                  size="lg" 
+                  className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 text-sm sm:text-base font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center min-h-[48px] touch-manipulation" 
+                  onClick={() => window.location.href = '/dashboard'}
+                >
+                  Open Dashboard
+                  <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
               ) : (
                 <>
-                  <Button size="lg" className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 text-sm sm:text-base font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center" asChild>
-                    <Link to="/signup" className="flex items-center">
-                      <Github className="h-4 w-4 mr-2" />
-                      Get Started
-                    </Link>
+                  <Button 
+                    size="lg" 
+                    className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 text-sm sm:text-base font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center min-h-[48px] touch-manipulation" 
+                    onClick={() => window.location.href = '/signup'}
+                  >
+                    <Github className="h-4 w-4 mr-2" />
+                    Get Started
                   </Button>
-                  <Button variant="outline" size="lg" className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 text-sm sm:text-base font-semibold border-gray-300 hover:border-gray-400 text-gray-700 hover:text-gray-900 shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center" asChild>
-                    <Link to="/login" className="flex items-center">
-                      Sign In
-                    </Link>
+                  <Button 
+                    variant="outline" 
+                    size="lg" 
+                    className="w-full sm:w-auto px-8 sm:px-12 py-3 sm:py-4 text-sm sm:text-base font-semibold border-gray-300 hover:border-gray-400 text-gray-700 hover:text-gray-900 shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center min-h-[48px] touch-manipulation" 
+                    onClick={() => window.location.href = '/login'}
+                  >
+                    Sign In
                   </Button>
                 </>
               )}

@@ -232,24 +232,26 @@ const Deployments = () => {
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex items-center justify-between"
+          className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0"
         >
           <div>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Deployments</h1>
-            <p className="text-gray-600 dark:text-gray-400 mt-1">
+            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">Deployments</h1>
+            <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-1">
               {filteredDeployments.length} deployments • {vercelProjects.length} Vercel projects
             </p>
           </div>
-          <div className="flex space-x-2">
+          <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2">
             <Button
               variant="outline"
               onClick={() => window.open('https://vercel.com/new', '_blank')}
+              className="w-full sm:w-auto"
             >
               <Zap className="h-4 w-4 mr-2" />
               Deploy to Vercel
             </Button>
             <Button
               onClick={handleVercelClick}
+              className="w-full sm:w-auto"
             >
               <ExternalLink className="h-4 w-4 mr-2" />
               Vercel Dashboard
@@ -272,7 +274,7 @@ const Deployments = () => {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {vercelProjects.slice(0, 6).map((project, index) => (
                     <motion.div
                       key={project.id}
@@ -335,7 +337,7 @@ const Deployments = () => {
         >
           <Card>
             <CardContent className="p-6">
-              <div className="flex flex-col md:flex-row gap-4">
+              <div className="flex flex-col sm:flex-row gap-4">
                 {/* Search */}
                 <div className="flex-1">
                   <div className="relative">
@@ -351,11 +353,11 @@ const Deployments = () => {
                 </div>
 
                 {/* Filter */}
-                <div className="flex gap-2">
+                <div className="flex flex-col sm:flex-row gap-2">
                   <select
                     value={filterBy}
                     onChange={(e) => setFilterBy(e.target.value)}
-                    className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    className="w-full sm:w-auto px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   >
                     <option value="all">All</option>
                     <option value="ready">Deployed</option>
@@ -366,7 +368,7 @@ const Deployments = () => {
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
-                    className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    className="w-full sm:w-auto px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   >
                     <option value="updated">Last updated</option>
                     <option value="created">Created</option>
