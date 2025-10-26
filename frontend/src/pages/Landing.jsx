@@ -234,10 +234,6 @@ const Landing = () => {
                   <CheckCircle className="h-3 w-3 sm:h-4 sm:w-4 text-green-500" />
                   <span>No setup required</span>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <CheckCircle className="h-3 w-3 sm:h-4 sm:w-4 text-green-500" />
-                  <span>Open source</span>
-                </div>
               </div>
             </motion.div>
 
@@ -335,11 +331,6 @@ const Landing = () => {
             className="text-center mt-12 sm:mt-16 md:mt-20"
           >
             <div className="inline-flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-4 bg-white rounded-xl sm:rounded-2xl px-6 sm:px-8 py-3 sm:py-4 shadow-lg border border-gray-200">
-              <div className="flex items-center space-x-2">
-                <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-                <span className="text-xs sm:text-sm font-medium text-gray-600">Trusted by 10,000+ developers</span>
-              </div>
-              <div className="hidden sm:block w-px h-6 bg-gray-200"></div>
               <div className="flex items-center space-x-2">
                 <Star className="h-3 w-3 sm:h-4 sm:w-4 text-yellow-400" />
                 <span className="text-xs sm:text-sm font-medium text-gray-600">4.9/5 rating</span>
