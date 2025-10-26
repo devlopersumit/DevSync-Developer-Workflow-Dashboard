@@ -1,4 +1,4 @@
-# Syncly - Developer Workflow Dashboard
+# Synclly - Developer Workflow Dashboard
 
 A unified dashboard for GitHub repositories, commits, pull requests, and Vercel deployments. Built for modern development teams who want to streamline their workflow.
 
