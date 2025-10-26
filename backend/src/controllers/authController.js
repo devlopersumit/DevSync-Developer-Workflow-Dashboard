@@ -167,27 +167,42 @@ const githubCallback = catchAsync(async (req, res) => {
     
     // Find or create user
     let dbUser = await User.findOne({ githubId: user.id });
-    logger.info(`Database query result: ${dbUser ? 'User found' : 'User not found'}`);
+    logger.info(`Database query result by githubId: ${dbUser ? 'User found' : 'User not found'}`);
     
     if (!dbUser) {
-      // Create new user
-      logger.info('Creating new user in database...');
-      dbUser = new User({
-        githubId: userData.id,
-        username: userData.username,
-        displayName: userData.displayName,
-        email: userData.email,
-        avatar: userData.avatar,
-        accessToken: userData.accessToken,
-        refreshToken: userData.refreshToken,
-        preferences: {
-          darkMode: false,
-          notifications: true
-        }
-      });
+      // Check if user exists by email (for linking existing email/password accounts)
+      dbUser = await User.findOne({ email: userData.email });
+      logger.info(`Database query result by email: ${dbUser ? 'User found' : 'User not found'}`);
       
-      await dbUser.save();
-      logger.info(`✅ New user created: ${dbUser.username} (${dbUser._id})`);
+      if (dbUser) {
+        // Link existing user with GitHub
+        logger.info('Linking existing user with GitHub...');
+        dbUser.githubId = userData.id;
+        dbUser.accessToken = userData.accessToken;
+        dbUser.refreshToken = userData.refreshToken;
+        dbUser.lastLogin = new Date();
+        await dbUser.save();
+        logger.info(`✅ Existing user linked with GitHub: ${dbUser.username} (${dbUser._id})`);
+      } else {
+        // Create new user
+        logger.info('Creating new user in database...');
+        dbUser = new User({
+          githubId: userData.id,
+          username: userData.username,
+          displayName: userData.displayName,
+          email: userData.email,
+          avatar: userData.avatar,
+          accessToken: userData.accessToken,
+          refreshToken: userData.refreshToken,
+          preferences: {
+            darkMode: false,
+            notifications: true
+          }
+        });
+        
+        await dbUser.save();
+        logger.info(`✅ New user created: ${dbUser.username} (${dbUser._id})`);
+      }
     } else {
       // Update existing user
       logger.info('Updating existing user...');

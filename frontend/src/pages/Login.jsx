@@ -62,6 +62,14 @@ const Login = () => {
     // Clear previous errors
     setErrors({})
     
+    // Mobile debugging
+    console.log('Login attempt:', {
+      email: formData.email,
+      password: formData.password,
+      userAgent: navigator.userAgent,
+      isMobile: /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+    })
+    
     // Validate email format
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     if (!formData.email || !formData.password) {
@@ -93,7 +101,20 @@ const Login = () => {
     } catch (error) {
       console.error('Login error:', error)
       console.error('Error response:', error.response?.data)
-      setErrors({ general: error.response?.data?.message || 'Login failed. Please try again.' })
+      console.error('Error status:', error.response?.status)
+      console.error('Error headers:', error.response?.headers)
+      
+      // Enhanced error handling for mobile
+      let errorMessage = 'Login failed. Please try again.'
+      if (error.response?.data?.message) {
+        errorMessage = error.response.data.message
+      } else if (error.message) {
+        errorMessage = error.message
+      } else if (error.code === 'NETWORK_ERROR') {
+        errorMessage = 'Network error. Please check your connection.'
+      }
+      
+      setErrors({ general: errorMessage })
     } finally {
       setLoading(false)
     }

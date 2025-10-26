@@ -73,6 +73,15 @@ const Signup = () => {
       return
     }
 
+    // Mobile debugging
+    console.log('Signup attempt:', {
+      username: formData.username,
+      email: formData.email,
+      password: formData.password,
+      userAgent: navigator.userAgent,
+      isMobile: /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+    })
+
     setLoading(true)
     try {
       // Create user account with email/password
@@ -90,7 +99,20 @@ const Signup = () => {
     } catch (error) {
       console.error('Signup error:', error)
       console.error('Error response:', error.response?.data)
-      toast.error(error.response?.data?.message || 'Signup failed. Please try again.')
+      console.error('Error status:', error.response?.status)
+      console.error('Error headers:', error.response?.headers)
+      
+      // Enhanced error handling for mobile
+      let errorMessage = 'Signup failed. Please try again.'
+      if (error.response?.data?.message) {
+        errorMessage = error.response.data.message
+      } else if (error.message) {
+        errorMessage = error.message
+      } else if (error.code === 'NETWORK_ERROR') {
+        errorMessage = 'Network error. Please check your connection.'
+      }
+      
+      toast.error(errorMessage)
     } finally {
       setLoading(false)
     }
