@@ -15,6 +15,7 @@ const { globalErrorHandler, handleUnhandledRoutes } = require('./utils/errorHand
 // Import routes
 const authRoutes = require('./routes/auth');
 const apiRoutes = require('./routes/api');
+const webhookRoutes = require('./routes/webhooks');
 
 // Import passport configuration
 require('./config/passport');
@@ -146,6 +147,7 @@ class Server {
     // API routes
     this.app.use('/auth', authRoutes);
     this.app.use('/api', apiRoutes);
+    this.app.use('/api/webhooks', webhookRoutes);
 
     // Handle unhandled routes
     this.app.use('*', handleUnhandledRoutes);

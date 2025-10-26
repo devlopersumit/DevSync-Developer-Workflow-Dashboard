@@ -22,3 +22,16 @@ PORT=4000
 # Vercel API (Optional)
 VERCEL_API_TOKEN=your_vercel_api_token
 VERCEL_TEAM_ID=your_vercel_team_id
+
+# GitHub Webhooks (Optional - for real-time updates)
+GITHUB_WEBHOOK_SECRET=your_github_webhook_secret_here
+
+# Slack Integration (Optional)
+SLACK_WEBHOOK_URL=https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK
+
+# Email Notifications (Optional)
+SENDGRID_API_KEY=your_sendgrid_api_key
+SENDGRID_FROM_EMAIL=noreply@yourdomain.com
+
+# Backend URL (for webhook callbacks)
+BACKEND_URL=http://localhost:4000
