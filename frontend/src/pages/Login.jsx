@@ -87,6 +87,18 @@ const Login = () => {
     }
   }
 
+  const handleDebugTest = async () => {
+    try {
+      console.log('Testing backend connection...')
+      const result = await apiClient.debugConnection()
+      console.log('Debug result:', result)
+      alert(`Backend connection successful!\n\nStatus: ${result.status}\nMessage: ${result.message}\nOrigin: ${result.cors?.origin}\nFrontend URL: ${result.environment?.frontendUrl}`)
+    } catch (error) {
+      console.error('Debug test failed:', error)
+      alert(`Backend connection failed!\n\nError: ${error.message}\nResponse: ${JSON.stringify(error.response?.data, null, 2)}`)
+    }
+  }
+
   const handleGitHubLogin = () => {
     const apiUrl = import.meta.env.VITE_API_URL || 'https://syncly-backend-uh17.onrender.com'
     window.location.href = `${apiUrl}/auth/github`
@@ -296,6 +308,16 @@ const Login = () => {
                 >
                   <Github className="h-5 w-5 mr-3" />
                   Continue with GitHub
+                </Button>
+
+                {/* Debug Button - Remove after fixing */}
+                <Button
+                  onClick={handleDebugTest}
+                  variant="outline"
+                  className="w-full h-10 text-sm font-medium bg-yellow-100 hover:bg-yellow-200 border-yellow-300 text-yellow-800"
+                  size="sm"
+                >
+                  🔧 Debug Backend Connection
                 </Button>
 
                 <div className="space-y-3">
