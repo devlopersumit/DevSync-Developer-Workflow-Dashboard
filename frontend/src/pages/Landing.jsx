@@ -541,6 +541,21 @@ const Landing = () => {
               </a>
             </div>
 
+            {/* Buy Me a Coffee */}
+            <div className="mb-6 sm:mb-8">
+              <a
+                href="https://buymeacoffee.com/buildwithsumit"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center space-x-2 px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-white rounded-lg transition-colors duration-300 group"
+              >
+                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M18.5 2H5.5C4.67 2 4 2.67 4 3.5v12c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-12c0-.83-.67-1.5-1.5-1.5zM6 4h10v10c0 1.1-.9 2-2 2H8c-1.1 0-2-.9-2-2V4zm0 12h10v2H6v-2z"/>
+                </svg>
+                <span className="text-sm font-medium">Buy me a coffee</span>
+              </a>
+            </div>
+
             {/* Built by, Built for Message */}
             <div className="mb-6 sm:mb-8">
               <p className="text-gray-400 dark:text-gray-500 text-xs sm:text-sm">
