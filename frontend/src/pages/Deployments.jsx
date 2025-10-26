@@ -306,13 +306,13 @@ const Deployments = () => {
                           {/* Real Project URL */}
                           {project.link && (
                             <div className="mt-2 p-2 bg-gray-50 dark:bg-gray-700 rounded text-xs">
-                              <div className="flex items-center space-x-1">
-                                <Globe className="h-3 w-3 text-gray-400 dark:text-gray-300" />
+                              <div className="flex items-start space-x-1">
+                                <Globe className="h-3 w-3 text-gray-400 dark:text-gray-300 flex-shrink-0 mt-0.5" />
                                 <a 
                                   href={project.link} 
                                   target="_blank" 
                                   rel="noopener noreferrer"
-                                  className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 truncate"
+                                  className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 break-all"
                                 >
                                   {project.link}
                                 </a>
@@ -394,22 +394,22 @@ const Deployments = () => {
               transition={{ delay: 0.4 + index * 0.1 }}
             >
               <Card className="hover:shadow-md transition-shadow">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-4">
+                <CardContent className="p-4 sm:p-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
+                    <div className="flex items-start space-x-3 sm:space-x-4">
                       {getStatusIcon(deployment)}
-                      <div>
-                        <h3 className="font-semibold text-lg text-gray-900 dark:text-white">
+                      <div className="flex-1 min-w-0">
+                        <h3 className="font-semibold text-base sm:text-lg text-gray-900 dark:text-white truncate">
                           {deployment.projectName || 'Unknown Project'}
                         </h3>
-                        <div className="flex items-center space-x-4 text-sm text-gray-500 dark:text-gray-400">
+                        <div className="flex flex-col sm:flex-row sm:items-center space-y-2 sm:space-y-0 sm:space-x-4 text-sm text-gray-500 dark:text-gray-400 mt-1">
                           <div className="flex items-center space-x-1">
-                            <GitBranch className="h-4 w-4" />
-                            <span>{deployment.branch || 'main'}</span>
+                            <GitBranch className="h-4 w-4 flex-shrink-0" />
+                            <span className="truncate">{deployment.branch || 'main'}</span>
                           </div>
                           <div className="flex items-center space-x-1">
-                            <Calendar className="h-4 w-4" />
-                            <span>
+                            <Calendar className="h-4 w-4 flex-shrink-0" />
+                            <span className="truncate">
                               {deployment.status === 'READY' ? 'Deployed' : 
                                deployment.status === 'BUILDING' ? 'Building' : 
                                deployment.status === 'ERROR' ? 'Failed' : 'Unknown'} {formatRelativeTime(deployment.createdAt)}
@@ -419,15 +419,16 @@ const Deployments = () => {
                       </div>
                     </div>
 
-                    <div className="flex items-center space-x-3">
+                    <div className="flex items-center justify-between sm:justify-end space-x-3">
                       {getStatusBadge(deployment)}
                       {deployment.url && (
                         <Button
                           size="sm"
                           onClick={() => handleDeploymentClick(deployment)}
+                          className="flex-shrink-0"
                         >
                           <Globe className="h-3 w-3 mr-1" />
-                          Visit
+                          <span className="hidden sm:inline">Visit</span>
                         </Button>
                       )}
                     </div>
@@ -436,23 +437,26 @@ const Deployments = () => {
                   {/* Deployment URL */}
                   {deployment.url && (
                     <div className="mt-4 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center space-x-2">
-                          <Globe className="h-4 w-4 text-gray-400 dark:text-gray-300" />
-                          <span className="text-sm text-gray-600 dark:text-gray-300">Live URL:</span>
-                          <a 
-                            href={deployment.url} 
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            className="text-sm text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 truncate"
-                          >
-                            {deployment.url}
-                          </a>
+                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-2 sm:space-y-0">
+                        <div className="flex items-start space-x-2 min-w-0 flex-1">
+                          <Globe className="h-4 w-4 text-gray-400 dark:text-gray-300 flex-shrink-0 mt-0.5" />
+                          <div className="min-w-0 flex-1">
+                            <span className="text-sm text-gray-600 dark:text-gray-300 block sm:inline">Live URL:</span>
+                            <a 
+                              href={deployment.url} 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                              className="text-sm text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 break-all sm:break-normal block sm:inline sm:ml-1"
+                            >
+                              {deployment.url}
+                            </a>
+                          </div>
                         </div>
                         <Button
                           size="sm"
                           variant="ghost"
                           onClick={() => handleDeploymentClick(deployment)}
+                          className="flex-shrink-0 self-start sm:self-center"
                         >
                           <ExternalLink className="h-3 w-3" />
                         </Button>
@@ -477,12 +481,19 @@ const Deployments = () => {
               title="No deployments found"
               description={searchTerm ? "Try adjusting your search terms" : "Deploy your first project to Vercel"}
               action={
-                <div className="flex space-x-2">
-                  <Button onClick={() => window.open('https://vercel.com/new', '_blank')}>
+                <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2 w-full sm:w-auto">
+                  <Button 
+                    onClick={() => window.open('https://vercel.com/new', '_blank')}
+                    className="w-full sm:w-auto"
+                  >
                     <Zap className="h-4 w-4 mr-2" />
                     Deploy to Vercel
                   </Button>
-                  <Button variant="outline" onClick={handleVercelClick}>
+                  <Button 
+                    variant="outline" 
+                    onClick={handleVercelClick}
+                    className="w-full sm:w-auto"
+                  >
                     <ExternalLink className="h-4 w-4 mr-2" />
                     Vercel Dashboard
                   </Button>
