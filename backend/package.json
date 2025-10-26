@@ -7,7 +7,8 @@
     "start": "node src/index.js",
     "dev": "nodemon src/index.js",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "setup-webhooks": "node scripts/setup-webhooks.js"
+    "setup-webhooks": "node scripts/setup-webhooks.js",
+    "setup-webhooks-prod": "node scripts/setup-webhooks-production.js"
   },
   "keywords": [
     "github",

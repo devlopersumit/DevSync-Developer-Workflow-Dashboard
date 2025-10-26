@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import { AuthProvider } from './context/AuthContext'
 import { DarkModeProvider } from './hooks/useDarkMode.jsx'
 import Navbar from './components/Navbar'
@@ -109,6 +110,7 @@ function App() {
               },
             }}
           />
+          <SpeedInsights />
         </div>
       </AuthProvider>
     </DarkModeProvider>
