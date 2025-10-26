@@ -103,12 +103,64 @@ const Signup = () => {
       [name]: value
     }))
     
-    // Clear error when user starts typing
-    if (errors[name]) {
-      setErrors(prev => ({
-        ...prev,
-        [name]: ''
-      }))
+    // Real-time validation
+    if (name === 'email' && value) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+      if (!emailRegex.test(value)) {
+        setErrors(prev => ({
+          ...prev,
+          email: 'Please enter a valid email address'
+        }))
+      } else {
+        setErrors(prev => ({
+          ...prev,
+          email: ''
+        }))
+      }
+    } else if (name === 'username' && value) {
+      if (value.length < 3) {
+        setErrors(prev => ({
+          ...prev,
+          username: 'Username must be at least 3 characters'
+        }))
+      } else {
+        setErrors(prev => ({
+          ...prev,
+          username: ''
+        }))
+      }
+    } else if (name === 'password' && value) {
+      if (value.length < 6) {
+        setErrors(prev => ({
+          ...prev,
+          password: 'Password must be at least 6 characters'
+        }))
+      } else {
+        setErrors(prev => ({
+          ...prev,
+          password: ''
+        }))
+      }
+    } else if (name === 'confirmPassword' && value) {
+      if (value !== formData.password) {
+        setErrors(prev => ({
+          ...prev,
+          confirmPassword: 'Passwords do not match'
+        }))
+      } else {
+        setErrors(prev => ({
+          ...prev,
+          confirmPassword: ''
+        }))
+      }
+    } else {
+      // Clear error when user starts typing
+      if (errors[name]) {
+        setErrors(prev => ({
+          ...prev,
+          [name]: ''
+        }))
+      }
     }
   }
 

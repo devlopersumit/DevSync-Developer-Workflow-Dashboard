@@ -194,12 +194,6 @@ export const apiClient = {
     return response.data.data
   },
 
-  // Debug method
-  async debugConnection() {
-    const response = await api.get('/auth/debug')
-    return response.data
-  },
-
   // Health check
   async getHealthStatus() {
     const response = await api.get('/health')

@@ -41,23 +41,6 @@ if (process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET) {
   });
 }
 
-// Debug endpoint to test frontend-backend communication
-router.get('/debug', (req, res) => {
-  res.json({
-    status: 'success',
-    message: 'Backend is working correctly',
-    timestamp: new Date().toISOString(),
-    cors: {
-      origin: req.headers.origin,
-      allowed: true
-    },
-    environment: {
-      nodeEnv: process.env.NODE_ENV,
-      frontendUrl: process.env.FRONTEND_URL
-    }
-  });
-});
-
 // Public auth routes
 router.post('/signup', signup);
 router.post('/login', login);

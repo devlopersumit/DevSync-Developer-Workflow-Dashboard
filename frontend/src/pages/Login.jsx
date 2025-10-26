@@ -59,10 +59,22 @@ const Login = () => {
   const handleLogin = async (e) => {
     e.preventDefault()
     
+    // Clear previous errors
+    setErrors({})
+    
+    // Validate email format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     if (!formData.email || !formData.password) {
       setErrors({
         email: !formData.email ? 'Email is required' : '',
         password: !formData.password ? 'Password is required' : ''
+      })
+      return
+    }
+    
+    if (!emailRegex.test(formData.email)) {
+      setErrors({
+        email: 'Please enter a valid email address'
       })
       return
     }
@@ -87,15 +99,27 @@ const Login = () => {
     }
   }
 
-  const handleDebugTest = async () => {
-    try {
-      console.log('Testing backend connection...')
-      const result = await apiClient.debugConnection()
-      console.log('Debug result:', result)
-      alert(`Backend connection successful!\n\nStatus: ${result.status}\nMessage: ${result.message}\nOrigin: ${result.cors?.origin}\nFrontend URL: ${result.environment?.frontendUrl}`)
-    } catch (error) {
-      console.error('Debug test failed:', error)
-      alert(`Backend connection failed!\n\nError: ${error.message}\nResponse: ${JSON.stringify(error.response?.data, null, 2)}`)
+  const handleInputChange = (e) => {
+    const { name, value } = e.target
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }))
+    
+    // Real-time email validation
+    if (name === 'email' && value) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+      if (!emailRegex.test(value)) {
+        setErrors(prev => ({
+          ...prev,
+          email: 'Please enter a valid email address'
+        }))
+      } else {
+        setErrors(prev => ({
+          ...prev,
+          email: ''
+        }))
+      }
     }
   }
 
@@ -242,7 +266,7 @@ const Login = () => {
                         id="email"
                         name="email"
                         value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        onChange={handleInputChange}
                         className={`w-full pl-10 pr-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
                           errors.email ? 'border-red-500' : 'border-gray-300'
                         }`}
@@ -265,7 +289,7 @@ const Login = () => {
                         id="password"
                         name="password"
                         value={formData.password}
-                        onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                        onChange={handleInputChange}
                         className={`w-full pl-10 pr-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
                           errors.password ? 'border-red-500' : 'border-gray-300'
                         }`}
@@ -308,16 +332,6 @@ const Login = () => {
                 >
                   <Github className="h-5 w-5 mr-3" />
                   Continue with GitHub
-                </Button>
-
-                {/* Debug Button - Remove after fixing */}
-                <Button
-                  onClick={handleDebugTest}
-                  variant="outline"
-                  className="w-full h-10 text-sm font-medium bg-yellow-100 hover:bg-yellow-200 border-yellow-300 text-yellow-800"
-                  size="sm"
-                >
-                  🔧 Debug Backend Connection
                 </Button>
 
                 <div className="space-y-3">
