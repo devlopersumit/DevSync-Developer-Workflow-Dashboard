@@ -18,9 +18,10 @@ import { apiClient } from '../lib/api'
 import Button from '../components/ui/Button'
 import Card, { CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/Card'
 import LoadingSpinner from '../components/ui/LoadingSpinner'
+import toast from 'react-hot-toast'
 
 const Login = () => {
-  const { isAuthenticated, loading: authLoading } = useAuth()
+  const { isAuthenticated, loading: authLoading, loginWithEmail } = useAuth()
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -89,15 +90,23 @@ const Login = () => {
 
     setLoading(true)
     try {
-      const response = await apiClient.login({
+      // Mobile debugging
+      console.log('Login attempt:', {
+        email: formData.email,
+        password: formData.password,
+        userAgent: navigator.userAgent,
+        isMobile: /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+      })
+      
+      // Login with email/password using AuthContext
+      await loginWithEmail({
         email: formData.email,
         password: formData.password
       })
       
-      // Store token and trigger AuthContext update
-      localStorage.setItem('token', response.token)
-      // Force page reload to trigger AuthContext token detection
-      window.location.href = '/dashboard'
+      toast.success('Welcome back!')
+      // Navigate to dashboard - AuthContext will handle the authentication
+      navigate('/dashboard')
     } catch (error) {
       console.error('Login error:', error)
       console.error('Error response:', error.response?.data)

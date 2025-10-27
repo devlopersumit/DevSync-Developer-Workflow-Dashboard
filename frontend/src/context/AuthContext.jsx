@@ -41,7 +41,7 @@ const authReducer = (state, action) => {
 export const AuthProvider = ({ children }) => {
   const [state, dispatch] = useReducer(authReducer, initialState)
 
-  // Check for token in URL params (from OAuth callback)
+  // Check for token in URL params (from OAuth callback) or localStorage
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search)
     const token = urlParams.get('token')
@@ -52,9 +52,13 @@ export const AuthProvider = ({ children }) => {
       // Clean up URL
       window.history.replaceState({}, document.title, window.location.pathname)
     } else {
+      // Check localStorage for existing token (for email/password login)
       const savedToken = localStorage.getItem('token')
       if (savedToken) {
         dispatch({ type: 'SET_TOKEN', payload: savedToken })
+      } else {
+        // No token found, set loading to false
+        dispatch({ type: 'SET_LOADING', payload: false })
       }
     }
   }, [])
@@ -85,6 +89,44 @@ export const AuthProvider = ({ children }) => {
 
   const login = () => {
     window.location.href = `${import.meta.env.VITE_API_URL || 'https://syncly-backend-uh17.onrender.com'}/auth/github`
+  }
+
+  const loginWithEmail = async (credentials) => {
+    try {
+      dispatch({ type: 'SET_LOADING', payload: true })
+      const response = await apiClient.login(credentials)
+      
+      // Store token and update state
+      localStorage.setItem('token', response.token)
+      dispatch({ type: 'SET_TOKEN', payload: response.token })
+      
+      // Fetch user data
+      await fetchUser()
+      
+      return response
+    } catch (error) {
+      dispatch({ type: 'SET_ERROR', payload: error.message || 'Login failed' })
+      throw error
+    }
+  }
+
+  const signupWithEmail = async (userData) => {
+    try {
+      dispatch({ type: 'SET_LOADING', payload: true })
+      const response = await apiClient.signup(userData)
+      
+      // Store token and update state
+      localStorage.setItem('token', response.token)
+      dispatch({ type: 'SET_TOKEN', payload: response.token })
+      
+      // Fetch user data
+      await fetchUser()
+      
+      return response
+    } catch (error) {
+      dispatch({ type: 'SET_ERROR', payload: error.message || 'Signup failed' })
+      throw error
+    }
   }
 
   const logout = async () => {
@@ -139,6 +181,8 @@ export const AuthProvider = ({ children }) => {
   const value = {
     ...state,
     login,
+    loginWithEmail,
+    signupWithEmail,
     logout,
     updatePreferences,
     updateProfile,

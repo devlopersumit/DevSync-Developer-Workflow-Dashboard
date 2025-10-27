@@ -19,7 +19,7 @@ import LoadingSpinner from '../components/ui/LoadingSpinner'
 import { apiClient } from '../lib/api'
 
 const Signup = () => {
-  const { isAuthenticated } = useAuth()
+  const { isAuthenticated, signupWithEmail } = useAuth()
   const navigate = useNavigate()
   const [loading, setLoading] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
@@ -84,18 +84,25 @@ const Signup = () => {
 
     setLoading(true)
     try {
-      // Create user account with email/password
-      const response = await apiClient.signup({
+      // Mobile debugging
+      console.log('Signup attempt:', {
+        username: formData.username,
+        email: formData.email,
+        password: formData.password,
+        userAgent: navigator.userAgent,
+        isMobile: /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+      })
+      
+      // Create user account with email/password using AuthContext
+      await signupWithEmail({
         username: formData.username,
         email: formData.email,
         password: formData.password
       })
       
-      // Store token and redirect to dashboard
-      localStorage.setItem('token', response.token)
       toast.success('Account created successfully! Welcome to Synclly!')
-      // Force page reload to trigger AuthContext token detection
-      window.location.href = '/dashboard'
+      // Navigate to dashboard - AuthContext will handle the authentication
+      navigate('/dashboard')
     } catch (error) {
       console.error('Signup error:', error)
       console.error('Error response:', error.response?.data)
