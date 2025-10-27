@@ -414,7 +414,7 @@ const Dashboard = () => {
                         <Button 
                           onClick={() => {
                             const apiUrl = import.meta.env.VITE_API_URL || 'https://syncly-backend-uh17.onrender.com'
-                            window.location.href = `${apiUrl}/auth/github`
+                            window.location.href = `${apiUrl}/auth/github/link`
                           }}
                         >
                           <Github className="h-4 w-4 mr-2" />

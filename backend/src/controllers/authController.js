@@ -233,6 +233,73 @@ const githubCallback = catchAsync(async (req, res) => {
 });
 
 /**
+ * GitHub OAuth callback handler for linking accounts
+ */
+const githubLinkCallback = catchAsync(async (req, res) => {
+  try {
+    logger.info('🔗 GitHub account linking callback started');
+    logger.info(`Request user: ${JSON.stringify(req.user, null, 2)}`);
+    
+    const { user } = req;
+    const currentUserId = req.user._id; // Current authenticated user
+    
+    if (!user) {
+      logger.warn('❌ GitHub linking callback failed: No user data');
+      const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+      return res.redirect(`${frontendUrl}/settings?error=github_link_failed`);
+    }
+
+    logger.info(`✅ Processing GitHub linking for user: ${user.username} (ID: ${user.id})`);
+    
+    // Validate user data
+    if (!user.id || !user.username) {
+      logger.error('❌ Invalid user data from GitHub:', user);
+      const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+      return res.redirect(`${frontendUrl}/settings?error=invalid_user_data`);
+    }
+
+    // Check if this GitHub account is already linked to another user
+    const existingLinkedUser = await User.findOne({ githubId: user.id });
+    if (existingLinkedUser && existingLinkedUser._id.toString() !== currentUserId.toString()) {
+      logger.warn(`❌ GitHub account already linked to another user: ${existingLinkedUser.username}`);
+      const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+      return res.redirect(`${frontendUrl}/settings?error=github_already_linked`);
+    }
+
+    // Find current user and link GitHub account
+    const currentUser = await User.findById(currentUserId);
+    if (!currentUser) {
+      logger.error('❌ Current user not found');
+      const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+      return res.redirect(`${frontendUrl}/settings?error=user_not_found`);
+    }
+
+    // Link GitHub account to current user
+    currentUser.githubId = user.id;
+    currentUser.accessToken = user.accessToken || '';
+    currentUser.refreshToken = user.refreshToken || '';
+    currentUser.avatar = user.avatar || currentUser.avatar;
+    
+    // Update display name if not set or if GitHub has a better one
+    if (!currentUser.displayName || currentUser.displayName === currentUser.username) {
+      currentUser.displayName = user.displayName || user.username;
+    }
+    
+    await currentUser.save();
+    logger.info(`✅ GitHub account linked to user: ${currentUser.username} (${currentUser._id})`);
+
+    // Redirect to settings with success message
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+    res.redirect(`${frontendUrl}/settings?success=github_linked`);
+  } catch (error) {
+    logger.error('❌ GitHub linking callback error:', error);
+    logger.error('Error stack:', error.stack);
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+    res.redirect(`${frontendUrl}/settings?error=github_link_failed`);
+  }
+});
+
+/**
  * Get current authenticated user
  */
 const getCurrentUser = catchAsync(async (req, res) => {
@@ -371,6 +438,36 @@ const logout = catchAsync(async (req, res) => {
 });
 
 /**
+ * Disconnect GitHub account
+ */
+const disconnectGithub = catchAsync(async (req, res) => {
+  const userId = req.user._id;
+  
+  const user = await User.findById(userId);
+  if (!user) {
+    throw new AppError('User not found', 404);
+  }
+
+  if (!user.githubId) {
+    throw new AppError('GitHub account not linked', 400);
+  }
+
+  // Remove GitHub connection
+  user.githubId = undefined;
+  user.accessToken = undefined;
+  user.refreshToken = undefined;
+  
+  await user.save();
+  
+  logger.info(`GitHub account disconnected for user: ${user.username}`);
+  
+  res.json({
+    status: 'success',
+    message: 'GitHub account disconnected successfully'
+  });
+});
+
+/**
  * Refresh user token
  */
 const refreshToken = catchAsync(async (req, res) => {
@@ -396,6 +493,8 @@ module.exports = {
   signup,
   login,
   githubCallback,
+  githubLinkCallback,
+  disconnectGithub,
   getCurrentUser,
   updatePreferences,
   updateProfile,

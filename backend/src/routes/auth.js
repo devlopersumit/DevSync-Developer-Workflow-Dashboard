@@ -4,6 +4,8 @@ const {
   signup,
   login,
   githubCallback, 
+  githubLinkCallback,
+  disconnectGithub,
   getCurrentUser, 
   updatePreferences, 
   updateProfile,
@@ -27,6 +29,18 @@ if (process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET) {
       failureRedirect: `${process.env.FRONTEND_URL || 'http://localhost:5173'}/login?error=auth_failed` 
     }),
     githubCallback
+  );
+
+  // GitHub account linking route for existing users
+  router.get('/github/link', authenticateToken, passport.authenticate('github', { 
+    scope: ['user:email', 'repo', 'read:org'] 
+  }));
+
+  router.get('/github/link/callback', 
+    passport.authenticate('github', { 
+      failureRedirect: `${process.env.FRONTEND_URL || 'http://localhost:5173'}/settings?error=github_link_failed` 
+    }),
+    githubLinkCallback
   );
 } else {
   // Fallback routes when OAuth is not configured
@@ -98,6 +112,7 @@ router.put('/preferences', authenticateToken, updatePreferences);
 router.put('/profile', authenticateToken, updateProfile);
 router.post('/refresh', authenticateToken, refreshToken);
 router.post('/logout', authenticateToken, logout);
+router.post('/github/disconnect', authenticateToken, disconnectGithub);
 
 
 module.exports = router;

@@ -49,6 +49,31 @@ const SettingsPage = () => {
         vercelSync: user.preferences?.vercelSync ?? true
       })
     }
+    
+    // Check for GitHub linking success/error messages
+    const urlParams = new URLSearchParams(window.location.search)
+    const success = urlParams.get('success')
+    const error = urlParams.get('error')
+    
+    if (success === 'github_linked') {
+      toast.success('GitHub account linked successfully!')
+      // Clean up URL
+      window.history.replaceState({}, document.title, window.location.pathname)
+    } else if (error) {
+      let errorMessage = 'GitHub linking failed'
+      if (error === 'github_already_linked') {
+        errorMessage = 'This GitHub account is already linked to another user'
+      } else if (error === 'github_link_failed') {
+        errorMessage = 'Failed to link GitHub account. Please try again.'
+      } else if (error === 'invalid_user_data') {
+        errorMessage = 'Invalid user data from GitHub'
+      } else if (error === 'user_not_found') {
+        errorMessage = 'User not found'
+      }
+      toast.error(errorMessage)
+      // Clean up URL
+      window.history.replaceState({}, document.title, window.location.pathname)
+    }
   }, [user, darkMode])
 
   const handlePreferenceChange = (key, value) => {
@@ -78,7 +103,7 @@ const SettingsPage = () => {
 
   const handleConnectGithub = () => {
     const apiUrl = import.meta.env.VITE_API_URL || 'https://syncly-backend-uh17.onrender.com'
-    window.location.href = `${apiUrl}/auth/github`
+    window.location.href = `${apiUrl}/auth/github/link`
   }
 
   const handleConnectVercel = () => {
@@ -90,9 +115,11 @@ const SettingsPage = () => {
     if (window.confirm('Are you sure you want to disconnect your GitHub account?')) {
       setLoading(true)
       try {
-        // This would need to be implemented in the backend
+        await apiClient.disconnectGithub()
         toast.success('GitHub account disconnected')
         setGithubConnected(false)
+        // Refresh user data to reflect the change
+        window.location.reload()
       } catch (error) {
         console.error('Error disconnecting GitHub:', error)
         toast.error('Failed to disconnect GitHub account')

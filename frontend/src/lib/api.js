@@ -101,6 +101,11 @@ export const apiClient = {
     return response.data
   },
 
+  async disconnectGithub() {
+    const response = await api.post('/auth/github/disconnect')
+    return response.data
+  },
+
 
   // GitHub methods
   async getRepositories(page = 1, perPage = 30) {
