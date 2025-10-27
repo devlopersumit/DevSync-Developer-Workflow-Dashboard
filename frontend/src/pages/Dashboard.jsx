@@ -54,6 +54,16 @@ const Dashboard = () => {
       
       return () => clearInterval(interval)
     }
+    
+    // Check for GitHub OAuth configuration error
+    const urlParams = new URLSearchParams(window.location.search)
+    const error = urlParams.get('error')
+    
+    if (error === 'github_oauth_not_configured') {
+      setError('GitHub OAuth is not configured. Please contact the administrator to set up GitHub integration.')
+      // Clean up URL
+      window.history.replaceState({}, document.title, window.location.pathname)
+    }
   }, [isAuthenticated])
 
   const fetchRepos = async () => {
@@ -400,15 +410,20 @@ const Dashboard = () => {
                     title="Connect Your GitHub Account"
                     description="Connect your GitHub account to view your repositories, commits, and deployment statuses."
                     action={
-                      <Button 
-                        onClick={() => {
-                          const apiUrl = import.meta.env.VITE_API_URL || 'https://syncly-backend-uh17.onrender.com'
-                          window.location.href = `${apiUrl}/auth/github`
-                        }}
-                      >
-                        <Github className="h-4 w-4 mr-2" />
-                        Connect GitHub
-                      </Button>
+                      <div className="space-y-3">
+                        <Button 
+                          onClick={() => {
+                            const apiUrl = import.meta.env.VITE_API_URL || 'https://syncly-backend-uh17.onrender.com'
+                            window.location.href = `${apiUrl}/auth/github`
+                          }}
+                        >
+                          <Github className="h-4 w-4 mr-2" />
+                          Connect GitHub
+                        </Button>
+                        <p className="text-xs text-gray-500 dark:text-gray-400 text-center">
+                          If GitHub connection doesn't work, GitHub OAuth may not be configured.
+                        </p>
+                      </div>
                     }
                   />
                 )

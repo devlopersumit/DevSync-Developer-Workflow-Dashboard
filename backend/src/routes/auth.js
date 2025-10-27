@@ -31,13 +31,15 @@ if (process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET) {
 } else {
   // Fallback routes when OAuth is not configured
   router.get('/github', (req, res) => {
-    logger.warn('GitHub OAuth not configured - redirecting to fallback');
-    res.redirect(`${process.env.FRONTEND_URL || 'http://localhost:5173'}/login?error=oauth_not_configured`);
+    logger.warn('GitHub OAuth not configured - showing setup instructions');
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+    res.redirect(`${frontendUrl}/dashboard?error=github_oauth_not_configured`);
   });
 
   router.get('/github/callback', (req, res) => {
     logger.warn('GitHub OAuth not configured - callback fallback');
-    res.redirect(`${process.env.FRONTEND_URL || 'http://localhost:5173'}/login?error=oauth_not_configured`);
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+    res.redirect(`${frontendUrl}/dashboard?error=github_oauth_not_configured`);
   });
 }
 
