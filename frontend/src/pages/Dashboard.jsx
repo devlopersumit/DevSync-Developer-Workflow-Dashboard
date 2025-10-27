@@ -25,6 +25,7 @@ import Badge from '../components/ui/Badge'
 import LoadingSpinner from '../components/ui/LoadingSpinner'
 import EmptyState from '../components/ui/EmptyState'
 import { formatNumber, formatRelativeTime } from '../lib/utils'
+import toast from 'react-hot-toast'
 
 const Dashboard = () => {
   const { isAuthenticated, user } = useAuth()
@@ -413,8 +414,14 @@ const Dashboard = () => {
                       <div className="space-y-3">
                         <Button 
                           onClick={() => {
+                            const token = localStorage.getItem('token')
+                            if (!token) {
+                              toast.error('Please log in to connect GitHub')
+                              return
+                            }
+                            
                             const apiUrl = import.meta.env.VITE_API_URL || 'https://syncly-backend-uh17.onrender.com'
-                            window.location.href = `${apiUrl}/auth/github/link`
+                            window.location.href = `${apiUrl}/auth/github/link?token=${encodeURIComponent(token)}`
                           }}
                         >
                           <Github className="h-4 w-4 mr-2" />

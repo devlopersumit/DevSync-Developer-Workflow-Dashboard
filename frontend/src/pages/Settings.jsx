@@ -69,6 +69,12 @@ const SettingsPage = () => {
         errorMessage = 'Invalid user data from GitHub'
       } else if (error === 'user_not_found') {
         errorMessage = 'User not found'
+      } else if (error === 'token_required') {
+        errorMessage = 'Authentication token required. Please log in again.'
+      } else if (error === 'token_expired') {
+        errorMessage = 'Authentication token expired. Please log in again.'
+      } else if (error === 'invalid_token') {
+        errorMessage = 'Invalid authentication token. Please log in again.'
       }
       toast.error(errorMessage)
       // Clean up URL
@@ -102,8 +108,14 @@ const SettingsPage = () => {
   }
 
   const handleConnectGithub = () => {
+    const token = localStorage.getItem('token')
+    if (!token) {
+      toast.error('Please log in to connect GitHub')
+      return
+    }
+    
     const apiUrl = import.meta.env.VITE_API_URL || 'https://syncly-backend-uh17.onrender.com'
-    window.location.href = `${apiUrl}/auth/github/link`
+    window.location.href = `${apiUrl}/auth/github/link?token=${encodeURIComponent(token)}`
   }
 
   const handleConnectVercel = () => {

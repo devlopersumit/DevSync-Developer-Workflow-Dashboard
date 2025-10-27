@@ -32,9 +32,19 @@ if (process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET) {
   );
 
   // GitHub account linking route for existing users
-  router.get('/github/link', authenticateToken, passport.authenticate('github', { 
-    scope: ['user:email', 'repo', 'read:org'] 
-  }));
+  router.get('/github/link', (req, res) => {
+    const token = req.query.token;
+    if (!token) {
+      const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+      return res.redirect(`${frontendUrl}/settings?error=token_required`);
+    }
+    
+    // Store token in session for callback validation
+    req.session.linkToken = token;
+    passport.authenticate('github', { 
+      scope: ['user:email', 'repo', 'read:org'] 
+    })(req, res);
+  });
 
   router.get('/github/link/callback', 
     passport.authenticate('github', { 
