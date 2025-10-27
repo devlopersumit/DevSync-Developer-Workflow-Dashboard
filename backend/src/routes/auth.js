@@ -39,11 +39,22 @@ if (process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET) {
       return res.redirect(`${frontendUrl}/settings?error=token_required`);
     }
     
-    // Store token in session for callback validation
-    req.session.linkToken = token;
-    passport.authenticate('github', { 
-      scope: ['user:email', 'repo', 'read:org'] 
-    })(req, res);
+    // Verify token and get user ID
+    try {
+      const jwt = require('jsonwebtoken');
+      const decoded = jwt.verify(token, process.env.JWT_SECRET);
+      const userId = decoded.userId;
+      
+      // Redirect to GitHub OAuth with user ID in state
+      passport.authenticate('github', { 
+        scope: ['user:email', 'repo', 'read:org'],
+        state: userId // Pass user ID in state parameter
+      })(req, res);
+    } catch (tokenError) {
+      logger.error('Invalid token:', tokenError);
+      const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+      return res.redirect(`${frontendUrl}/settings?error=invalid_token`);
+    }
   });
 
   router.get('/github/link/callback', 

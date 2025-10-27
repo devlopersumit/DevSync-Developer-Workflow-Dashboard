@@ -239,14 +239,15 @@ const githubLinkCallback = catchAsync(async (req, res) => {
   try {
     logger.info('🔗 GitHub account linking callback started');
     logger.info(`Request user: ${JSON.stringify(req.user, null, 2)}`);
+    logger.info(`State parameter: ${req.query.state}`);
     
     const { user } = req;
-    const linkToken = req.session.linkToken;
+    const currentUserId = req.query.state; // Get user ID from state parameter
     
-    if (!linkToken) {
-      logger.warn('❌ GitHub linking callback failed: No link token');
+    if (!currentUserId) {
+      logger.warn('❌ GitHub linking callback failed: No user ID in state');
       const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
-      return res.redirect(`${frontendUrl}/settings?error=token_expired`);
+      return res.redirect(`${frontendUrl}/settings?error=user_id_missing`);
     }
     
     if (!user) {
@@ -262,17 +263,6 @@ const githubLinkCallback = catchAsync(async (req, res) => {
       logger.error('❌ Invalid user data from GitHub:', user);
       const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
       return res.redirect(`${frontendUrl}/settings?error=invalid_user_data`);
-    }
-
-    // Verify the token and get current user
-    let currentUserId;
-    try {
-      const decoded = jwt.verify(linkToken, process.env.JWT_SECRET);
-      currentUserId = decoded.userId;
-    } catch (tokenError) {
-      logger.error('❌ Invalid token:', tokenError);
-      const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
-      return res.redirect(`${frontendUrl}/settings?error=invalid_token`);
     }
 
     // Check if this GitHub account is already linked to another user
@@ -304,9 +294,6 @@ const githubLinkCallback = catchAsync(async (req, res) => {
     
     await currentUser.save();
     logger.info(`✅ GitHub account linked to user: ${currentUser.username} (${currentUser._id})`);
-
-    // Clear the session token
-    delete req.session.linkToken;
 
     // Redirect to settings with success message
     const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';

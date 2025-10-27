@@ -75,6 +75,8 @@ const SettingsPage = () => {
         errorMessage = 'Authentication token expired. Please log in again.'
       } else if (error === 'invalid_token') {
         errorMessage = 'Invalid authentication token. Please log in again.'
+      } else if (error === 'user_id_missing') {
+        errorMessage = 'User ID missing. Please try again.'
       }
       toast.error(errorMessage)
       // Clean up URL
