@@ -228,7 +228,18 @@ const githubCallback = catchAsync(async (req, res) => {
     logger.error('❌ GitHub callback error:', error);
     logger.error('Error stack:', error.stack);
     const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
-    res.redirect(`${frontendUrl}/login?error=server_error`);
+    
+    // Provide more specific error messages
+    let errorType = 'server_error';
+    if (error.name === 'ValidationError') {
+      errorType = 'email_validation_failed';
+    } else if (error.name === 'MongoError' && error.code === 11000) {
+      errorType = 'user_already_exists';
+    } else if (error.message.includes('email')) {
+      errorType = 'email_validation_failed';
+    }
+    
+    res.redirect(`${frontendUrl}/login?error=${errorType}`);
   }
 });
 
