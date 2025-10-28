@@ -19,7 +19,7 @@ passport.use(new GitHubStrategy({
       id: profile.id,
       username: profile.username,
       displayName: profile.displayName || profile.username,
-      email: profile.emails?.[0]?.value || '',
+      email: profile.emails?.[0]?.value || null, // Allow null if no email
       avatar: profile.photos?.[0]?.value || '',
       accessToken: accessToken,
       refreshToken: refreshToken

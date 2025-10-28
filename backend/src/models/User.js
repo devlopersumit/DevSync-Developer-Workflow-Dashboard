@@ -31,8 +31,12 @@ const userSchema = new mongoose.Schema({
   },
   email: {
     type: String,
-    required: true,
+    required: function() {
+      // Email is required only if user doesn't have GitHub OAuth
+      return !this.githubId;
+    },
     unique: true,
+    sparse: true, // Allows null values but ensures uniqueness when present
     lowercase: true,
     trim: true
   },

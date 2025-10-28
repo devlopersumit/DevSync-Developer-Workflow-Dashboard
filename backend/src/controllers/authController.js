@@ -157,7 +157,7 @@ const githubCallback = catchAsync(async (req, res) => {
       id: user.id,
       username: user.username,
       displayName: user.displayName || user.username,
-      email: user.email || `${user.username}@github.local`,
+      email: user.email || null, // Allow null for GitHub OAuth users without public email
       avatar: user.avatar || '',
       accessToken: user.accessToken || '',
       refreshToken: user.refreshToken || ''
